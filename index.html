@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petapolitik Indramayu 2 · DPRD 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4efe6; --paper-2: #ebe4d6; --ink: #1a1812; --ink-soft: #4a4338;
+    --rule: #2a261d; --accent: #b8341c; --accent-2: #c8923a; --kursi: #1b3a4a;
+    --gold: #c8923a; --grid: rgba(26,24,18,0.08); --shadow: rgba(26,24,18,0.12);
+  }
+  .c-PKB{--c:#0f8a4f}.c-GERINDRA{--c:#d62027}.c-PDIP{--c:#a31d29}
+  .c-GOLKAR{--c:#f7c61b}.c-DEMOKRAT{--c:#0a4a83}.c-BURUH{--c:#7a3a0a}
+  .c-GELORA{--c:#0d8a8a}.c-PKS{--c:#16683e}.c-PKN{--c:#5e3997}
+  .c-HANURA{--c:#b86a00}.c-GARUDA{--c:#2b3a55}.c-PAN{--c:#1473b3}
+  .c-PBB{--c:#0a5c3a}.c-PSI{--c:#c81e2f}
+  .c-PERINDO{--c:#1a7ab8}.c-PPP{--c:#0b6c3a}.c-UMMAT{--c:#2a3458}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--paper); color: var(--ink); }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; line-height: 1.45;
+    background: repeating-linear-gradient(0deg, transparent 0, transparent 28px, rgba(26,24,18,0.012) 28px, rgba(26,24,18,0.012) 29px), var(--paper);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 24px 28px 80px; }
+  .masthead { border-top: 4px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 18px 0 14px; margin-bottom: 24px; position: relative; }
+  .masthead::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--rule); }
+  .mast-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .mast-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+  .title { font-family: 'Fraunces', serif; font-weight: 900; font-variation-settings: 'opsz' 144; font-size: clamp(38px, 5.5vw, 64px); line-height: 0.95; letter-spacing: -0.02em; margin: 6px 0 2px; }
+  .title em { font-style: italic; font-weight: 400; color: var(--accent); font-variation-settings: 'opsz' 144; }
+  .subtitle { font-family: 'Fraunces', serif; font-size: 17px; font-style: italic; font-weight: 400; color: var(--ink-soft); margin-top: 4px; }
+  .mast-stat { font-family: 'IBM Plex Mono', monospace; text-align: right; font-size: 10.5px; letter-spacing: 0.08em; line-height: 1.6; color: var(--ink-soft); text-transform: uppercase; }
+  .mast-stat b { display: block; color: var(--ink); font-size: 22px; font-weight: 600; letter-spacing: 0; }
+  .kpi { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 28px; }
+  .kpi-cell { padding: 14px 16px; border-right: 1px solid var(--grid); }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+  .kpi-val { font-family: 'Fraunces', serif; font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: -0.01em; }
+  .kpi-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-soft); margin-top: 4px; }
+  .main-nav { display: flex; gap: 0; margin-bottom: 28px; border-bottom: 2px solid var(--rule); }
+  .nav-btn { flex: 1; font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500; padding: 14px 10px 11px; background: transparent; border: none; cursor: pointer; color: var(--ink-soft); border-bottom: 4px solid transparent; transition: all 0.15s; text-align: center; }
+  .nav-btn:hover { color: var(--ink); background: var(--paper-2); }
+  .nav-btn.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
+  .nav-btn small { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; margin-top: 2px; }
+  .view { display: none; } .view.active { display: block; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; margin-bottom: 28px; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+  .sect-h { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 10px; border-bottom: 2px solid var(--rule); margin-bottom: 14px; }
+  .sect-t { font-family: 'Fraunces', serif; font-weight: 700; font-size: 19px; letter-spacing: -0.005em; }
+  .sect-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+  .map-card { background: var(--paper-2); border: 1px solid var(--rule); padding: 16px; }
+  .map-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .map-ctrl { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 12px; background: transparent; border: 1px solid var(--rule); color: var(--ink); cursor: pointer; transition: all 0.15s; }
+  .map-ctrl:hover { background: var(--ink); color: var(--paper); }
+  .map-ctrl.active { background: var(--ink); color: var(--paper); }
+  .kartogram { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kec-card { background: var(--paper); border: 1px solid var(--rule); padding: 16px; cursor: pointer; transition: all 0.15s; position: relative; }
+  .kec-card:hover { transform: translateY(-1px); box-shadow: 3px 3px 0 var(--rule); }
+  .kec-card.selected { border-left: 4px solid var(--accent); }
+  .kec-name { font-family: 'Fraunces', serif; font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+  .kec-winner { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); margin-bottom: 8px; }
+  .kec-bar { height: 10px; background: var(--c, #999); margin-bottom: 4px; }
+  .kec-stat { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-soft); }
+  .kec-pct { font-family: 'Fraunces', serif; font-weight: 700; font-size: 20px; line-height: 1; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--grid); font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; }
+  .leg-item { display: flex; align-items: center; gap: 5px; }
+  .leg-sw { width: 13px; height: 13px; border: 1px solid var(--rule); }
+  .panel { background: var(--paper); border: 1px solid var(--rule); padding: 18px 20px; }
+  .panel-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .panel-name { font-family: 'Fraunces', serif; font-weight: 900; font-size: 28px; letter-spacing: -0.015em; }
+  .panel-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); padding: 3px 8px; border: 1px solid var(--rule); }
+  .panel-sub { font-family: 'Fraunces', serif; font-style: italic; color: var(--ink-soft); font-size: 14px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dotted var(--rule); }
+  .panel-pemilih { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-bottom: 16px; }
+  .pmlh-cell { padding: 8px 12px 8px 0; border-right: 1px solid var(--grid); }
+  .pmlh-cell:last-child { border-right: none; padding-right: 0; }
+  .pmlh-l { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 2px; }
+  .pmlh-v { font-family: 'Fraunces', serif; font-weight: 700; font-size: 18px; }
+  .ptable { width: 100%; border-collapse: collapse; }
+  .ptable th { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--rule); font-weight: 500; }
+  .ptable th.r { text-align: right; }
+  .ptable td { padding: 6px 6px; border-bottom: 1px dotted var(--grid); vertical-align: middle; font-size: 13px; }
+  .ptable tr:last-child td { border-bottom: none; }
+  .ptable tr.winner td { background: rgba(184,52,28,0.06); }
+  .p-rank { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-soft); width: 18px; }
+  .p-swatch { display: inline-block; width: 12px; height: 12px; background: var(--c, #999); margin-right: 8px; vertical-align: -2px; border: 0.5px solid rgba(0,0,0,0.18); }
+  .p-name { font-weight: 600; }
+  .p-bar-wrap { position: relative; height: 7px; background: rgba(26,24,18,0.06); width: 100%; min-width: 60px; }
+  .p-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c, #999); }
+  .p-vote { font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-align: right; font-weight: 500; }
+  .p-pct { font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-align: right; color: var(--ink-soft); width: 50px; }
+  .p-kursi { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 600; background: var(--kursi); color: var(--paper); padding: 2px 7px; min-width: 22px; text-align: center; }
+  .p-kursi.zero { background: transparent; color: var(--grid); border: 1px solid var(--grid); }
+  .story { padding: 18px 22px; background: var(--paper-2); border-left: 4px solid var(--accent); margin-bottom: 24px; }
+  .story h3 { font-family: 'Fraunces', serif; font-weight: 700; font-size: 17px; margin-bottom: 8px; }
+  .story p { font-family: 'Fraunces', serif; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+  .story p + p { margin-top: 6px; }
+  .story strong { color: var(--ink); font-weight: 700; }
+  .kursi-row { display: flex; flex-wrap: wrap; gap: 4px; padding: 14px 0; }
+  .kursi-seat { width: 26px; height: 26px; background: var(--c, var(--ink-soft)); border: 0.5px solid rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: white; font-weight: 600; }
+  .caleg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 16px; }
+  .caleg-card { background: var(--paper); border: 1px solid var(--rule); padding: 14px 16px; position: relative; transition: transform 0.12s, box-shadow 0.12s; }
+  .caleg-card:hover { transform: translateY(-1px); box-shadow: 3px 3px 0 var(--rule); }
+  .caleg-card.elected { border-left: 4px solid var(--accent); background: linear-gradient(180deg, rgba(184,52,28,0.04), var(--paper) 60%); }
+  .caleg-card.elected::after { content: 'ESTIMASI TERPILIH'; position: absolute; top: 10px; right: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; background: var(--accent); color: var(--paper); padding: 2px 7px; }
+  .cc-rank { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); letter-spacing: 0.05em; margin-bottom: 2px; }
+  .cc-name { font-family: 'Fraunces', serif; font-weight: 700; font-size: 17px; line-height: 1.2; margin-bottom: 6px; padding-right: 70px; }
+  .cc-meta { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-soft); margin-bottom: 10px; }
+  .cc-total { font-family: 'Fraunces', serif; font-weight: 900; font-size: 26px; line-height: 1; margin-bottom: 4px; }
+  .cc-total-l { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+  .cc-bars { margin-top: 10px; padding-top: 10px; border-top: 1px dotted var(--grid); }
+  .cc-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; }
+  .cc-bar-name { flex: 0 0 90px; color: var(--ink-soft); text-transform: capitalize; }
+  .cc-bar-track { flex: 1; height: 5px; background: rgba(26,24,18,0.06); position: relative; }
+  .cc-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c, var(--ink)); }
+  .cc-bar-val { flex: 0 0 50px; text-align: right; font-weight: 500; }
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; padding: 12px; background: var(--paper-2); border: 1px solid var(--rule); }
+  .filter-row label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); align-self: center; margin-right: 4px; }
+  .filter-row select, .filter-row input { font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 5px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+  .filter-row input[type=text] { min-width: 200px; }
+  .terpilih-table { width: 100%; border-collapse: collapse; }
+  .terpilih-table th { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--rule); font-weight: 500; background: var(--paper-2); }
+  .terpilih-table th.r { text-align: right; }
+  .terpilih-table td { padding: 9px 8px; border-bottom: 1px dotted var(--grid); vertical-align: middle; }
+  .terpilih-table tr:hover td { background: rgba(184,52,28,0.04); }
+  .t-rank { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--ink-soft); width: 24px; }
+  .t-nama { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; }
+  .t-dapil { font-family: 'IBM Plex Mono', monospace; font-size: 11px; background: var(--ink); color: var(--paper); padding: 2px 6px; }
+  .warning { padding: 12px 16px; background: rgba(200,146,58,0.15); border-left: 4px solid var(--accent-2); margin-bottom: 20px; font-size: 13px; }
+  .warning strong { color: var(--accent); }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 2px solid var(--rule); font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="mast-row">
+      <div>
+        <div class="mast-meta">Hasil Pemilihan Umum · DPRD Kabupaten Indramayu · Dapil 2 · Februari 2024</div>
+        <h1 class="title">Petapolitik <em>Indramayu 2</em></h1>
+        <div class="subtitle">Krangkeng · Karangampel · Juntinyuat · Kedokan Bunder — 10 partai tersedia</div>
+      </div>
+      <div class="mast-stat">
+        Total Suara Sah Dapil 2
+        <b id="mast-total">—</b>
+        4 Kecamatan · 1 Dapil · 10 Partai Tersedia
+      </div>
+    </div>
+  </header>
+
+  <div class="warning">
+    <strong>⚠️ Catatan Data:</strong> File DB1 yang tersedia hanya memuat <b>10 dari 18 partai</b> (PKB, Gerindra, PDIP, Golkar, Demokrat, Buruh, Gelora, PKS, PKN, Hanura). Suara 8 partai sisanya (NasDem, Garuda, PAN, PBB, PSI, Perindo, PPP, Ummat) belum tersedia. Estimasi kursi &amp; caleg terpilih bersifat <b>sementara</b> dan dapat berubah setelah data lengkap.
+  </div>
+
+  <div class="kpi">
+    <div class="kpi-cell">
+      <div class="kpi-label">Pemenang Dapil 2</div>
+      <div class="kpi-val" id="kpi-winner">—</div>
+      <div class="kpi-sub" id="kpi-winner-sub">—</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Caleg Suara Tertinggi</div>
+      <div class="kpi-val" id="kpi-topcaleg" style="font-size: 20px">—</div>
+      <div class="kpi-sub" id="kpi-topcaleg-sub">—</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Partisipasi (DPT)</div>
+      <div class="kpi-val" id="kpi-part">—</div>
+      <div class="kpi-sub" id="kpi-part-sub">—</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">Alokasi Kursi Dapil 2</div>
+      <div class="kpi-val" id="kpi-kursi">8</div>
+      <div class="kpi-sub">estimasi · perlu konfirmasi SK KPU</div>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <button class="nav-btn active" data-view="peta">Peta &amp; Suara<small>Per Kecamatan</small></button>
+    <button class="nav-btn" data-view="dapil">Ringkasan Dapil<small>Kursi &amp; Suara</small></button>
+    <button class="nav-btn" data-view="caleg">Calon Anggota<small id="nav-caleg-count">— Caleg</small></button>
+    <button class="nav-btn" data-view="terpilih">Estimasi Terpilih<small>8 Kursi</small></button>
+  </nav>
+
+  <!-- VIEW PETA -->
+  <div class="view active" id="view-peta">
+    <div class="story">
+      <h3>Empat kecamatan, satu pertarungan.</h3>
+      <p><strong>PKB</strong> memimpin perolehan suara Dapil 2 (35.830 suara) berkat dominasi di <strong>Krangkeng</strong> (Roikhatul Janah 4.352) dan <strong>Kedokan Bunder</strong> (Amroni 2.866). <strong>PDIP</strong> dan <strong>Golkar</strong> menyusul dengan basis kuat di <strong>Juntinyuat</strong> — masing-masing lewat Wanirih (5.567 di Krangkeng) dan H. Durosid (5.017 di Juntinyuat). <strong>Demokrat</strong> menempatkan H. Nico Antonio (6.323 suara) sebagai caleg terkuatnya. Klik kartu kecamatan untuk detail.</p>
+    </div>
+
+    <div class="grid">
+      <div class="map-card">
+        <div class="sect-h">
+          <div class="sect-t">Kartogram Kecamatan</div>
+          <div class="sect-meta">Klik untuk detail · ukuran = suara sah</div>
+        </div>
+        <div class="map-controls" id="map-modes">
+          <button class="map-ctrl active" data-mode="winner">Pemenang</button>
+          <button class="map-ctrl" data-mode="PKB">PKB</button>
+          <button class="map-ctrl" data-mode="PDIP">PDIP</button>
+          <button class="map-ctrl" data-mode="GOLKAR">Golkar</button>
+          <button class="map-ctrl" data-mode="GERINDRA">Gerindra</button>
+          <button class="map-ctrl" data-mode="DEMOKRAT">Demokrat</button>
+          <button class="map-ctrl" data-mode="partisipasi">Partisipasi</button>
+        </div>
+        <div class="kartogram" id="kartogram"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="panel" id="detail-panel">
+        <div class="panel-h">
+          <div class="panel-name" id="d-name">Dapil 2 Indramayu</div>
+          <div class="panel-tag" id="d-tag">4 Kecamatan</div>
+        </div>
+        <div class="panel-sub" id="d-sub">Pilih kecamatan pada kartogram untuk melihat rincian per wilayah.</div>
+        <div class="panel-pemilih" id="d-pemilih"></div>
+        <div class="sect-h" style="margin-bottom: 8px">
+          <div class="sect-t" style="font-size: 14px">Perolehan Suara Partai</div>
+          <div class="sect-meta" id="d-suara-meta">10 Partai Tersedia</div>
+        </div>
+        <table class="ptable">
+          <thead><tr>
+            <th style="width: 22px"></th><th>Partai</th>
+            <th class="r" style="width: 30%">Suara</th>
+            <th class="r" style="width: 50px">%</th>
+            <th class="r" style="width: 40px">Kursi*</th>
+          </tr></thead>
+          <tbody id="d-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <div class="sect-h">
+        <div class="sect-t">Pemenang per Kecamatan</div>
+        <div class="sect-meta">Partai teratas per wilayah</div>
+      </div>
+      <table class="ptable">
+        <thead><tr>
+          <th>Kecamatan</th><th>Pemenang</th>
+          <th class="r">Suara</th><th class="r">%</th>
+          <th class="r">Total Sah</th><th class="r">DPT</th><th class="r">Partisipasi</th>
+        </tr></thead>
+        <tbody id="kec-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VIEW DAPIL -->
+  <div class="view" id="view-dapil">
+    <div class="map-card">
+      <div class="sect-h">
+        <div class="sect-t">Ringkasan Dapil 2 · Distribusi Suara &amp; Estimasi Kursi</div>
+        <div class="sect-meta">8 kursi estimasi (Sainte-Laguë)</div>
+      </div>
+      <div id="dapil-content"></div>
+    </div>
+  </div>
+
+  <!-- VIEW CALEG -->
+  <div class="view" id="view-caleg">
+    <div class="story">
+      <h3>65 calon anggota dari 10 partai.</h3>
+      <p>Setiap caleg ditampilkan dengan total perolehan suara dan sebaran per kecamatan. Tanda <strong style="color:var(--accent)">ESTIMASI TERPILIH</strong> adalah perkiraan berdasarkan metode Sainte-Laguë dengan asumsi 8 kursi Dapil 2 dan hanya memperhitungkan 10 partai yang datanya tersedia.</p>
+    </div>
+    <div class="filter-row">
+      <label>Partai</label>
+      <select id="filter-partai"><option value="">Semua Partai</option></select>
+      <label>Cari</label>
+      <input type="text" id="filter-nama" placeholder="Nama caleg…">
+      <label style="margin-left: auto">Status</label>
+      <select id="filter-terpilih">
+        <option value="">Semua</option>
+        <option value="1">Estimasi Terpilih</option>
+        <option value="0">Tidak Terpilih</option>
+      </select>
+    </div>
+    <div id="caleg-count" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--ink-soft);margin-bottom:10px;text-transform:uppercase"></div>
+    <div class="caleg-grid" id="caleg-grid"></div>
+  </div>
+
+  <!-- VIEW TERPILIH -->
+  <div class="view" id="view-terpilih">
+    <div class="story">
+      <h3>Estimasi 8 anggota DPRD dari Dapil 2.</h3>
+      <p>Estimasi berbasis <strong>metode Sainte-Laguë</strong> dengan 8 kursi dan hanya 10 partai tersedia. <strong>PKB diprediksi meraih 2 kursi</strong>, diikuti PDIP, Golkar, Demokrat, dan partai lain masing-masing 1 kursi. <strong>H. Durosid (Golkar)</strong> menjadi caleg suara tertinggi (9.584 suara), disusul <strong>Wanirih (PDIP)</strong> 7.897 dan <strong>Amroni (PKB)</strong> 7.475.</p>
+    </div>
+    <table class="terpilih-table">
+      <thead><tr>
+        <th style="width: 24px">#</th><th>Nama</th><th>Partai</th>
+        <th>No. Urut</th><th class="r">Suara</th>
+      </tr></thead>
+      <tbody id="terpilih-tbody"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <div>SUMBER · DB1 DPRD KAB. INDRAMAYU · DAPIL 2 · 29 FEBRUARI 2024</div>
+    <div>10 PARTAI TERSEDIA · 65 CALEG · 8 KURSI ESTIMASI</div>
+  </footer>
+</div>
+
+<script>
+// ============================================================
+// DATA DAPIL 2 INDRAMAYU — dari PDF DB1 + Data Demokrat
+// ============================================================
+const KEC = ["KRANGKENG","KARANGAMPEL","JUNTINYUAT","KEDOKAN BUNDER"];
+
+const DATA_PEMILIH = {
+  "KRANGKENG":      {dpt:51916, lk:26155, pr:25761, guna:39402},
+  "KARANGAMPEL":    {dpt:51093, lk:25699, pr:25394, guna:39187},
+  "JUNTINYUAT":     {dpt:67178, lk:33488, pr:33690, guna:50763},
+  "KEDOKAN BUNDER": {dpt:36417, lk:18378, pr:18039, guna:27082}
+};
+
+// Suara partai (Total A.1 + A.2) per kecamatan
+const SUARA_PARTAI = {
+  "PKB":      {"KRANGKENG":10913, "KARANGAMPEL":7957,  "JUNTINYUAT":9982,  "KEDOKAN BUNDER":6978},
+  "GERINDRA": {"KRANGKENG":1913,  "KARANGAMPEL":4518,  "JUNTINYUAT":3121,  "KEDOKAN BUNDER":2758},
+  "PDIP":     {"KRANGKENG":9768,  "KARANGAMPEL":5304,  "JUNTINYUAT":9197,  "KEDOKAN BUNDER":5297},
+  "GOLKAR":   {"KRANGKENG":3796,  "KARANGAMPEL":6108,  "JUNTINYUAT":11677, "KEDOKAN BUNDER":5488},
+  "DEMOKRAT": {"KRANGKENG":2837,  "KARANGAMPEL":6113,  "JUNTINYUAT":1471,  "KEDOKAN BUNDER":527},
+  "BURUH":    {"KRANGKENG":118,   "KARANGAMPEL":242,   "JUNTINYUAT":308,   "KEDOKAN BUNDER":138},
+  "GELORA":   {"KRANGKENG":782,   "KARANGAMPEL":142,   "JUNTINYUAT":183,   "KEDOKAN BUNDER":224},
+  "PKS":      {"KRANGKENG":1080,  "KARANGAMPEL":805,   "JUNTINYUAT":1015,  "KEDOKAN BUNDER":689},
+  "PKN":      {"KRANGKENG":29,    "KARANGAMPEL":24,    "JUNTINYUAT":29,    "KEDOKAN BUNDER":25},
+  "HANURA":   {"KRANGKENG":849,   "KARANGAMPEL":342,   "JUNTINYUAT":2339,  "KEDOKAN BUNDER":776}
+};
+
+// Caleg per partai
+const CALEG = {
+  "PKB":[
+    {nama:"AMRONI, S.IP.", no:1, suara:{"KRANGKENG":1466,"KARANGAMPEL":2421,"JUNTINYUAT":722,"KEDOKAN BUNDER":2866}, total:7475},
+    {nama:"ROIKHATUL JANAH", no:2, suara:{"KRANGKENG":4352,"KARANGAMPEL":459,"JUNTINYUAT":190,"KEDOKAN BUNDER":721}, total:5722},
+    {nama:"Drs. H. HAYYAT, M.P.I.", no:3, suara:{"KRANGKENG":535,"KARANGAMPEL":936,"JUNTINYUAT":837,"KEDOKAN BUNDER":326}, total:2634},
+    {nama:"WAWAN NURUL ANWAR", no:4, suara:{"KRANGKENG":340,"KARANGAMPEL":995,"JUNTINYUAT":2401,"KEDOKAN BUNDER":259}, total:3995},
+    {nama:"AAN ANISAH", no:5, suara:{"KRANGKENG":2235,"KARANGAMPEL":1691,"JUNTINYUAT":541,"KEDOKAN BUNDER":969}, total:5436},
+    {nama:"SADORI", no:6, suara:{"KRANGKENG":101,"KARANGAMPEL":31,"JUNTINYUAT":32,"KEDOKAN BUNDER":22}, total:186},
+    {nama:"H. KHARIRIN", no:7, suara:{"KRANGKENG":34,"KARANGAMPEL":128,"JUNTINYUAT":47,"KEDOKAN BUNDER":24}, total:233},
+    {nama:"TAUFIQ ZAENAL MUSTOFA", no:8, suara:{"KRANGKENG":547,"KARANGAMPEL":248,"JUNTINYUAT":3910,"KEDOKAN BUNDER":749}, total:5454}
+  ],
+  "GERINDRA":[
+    {nama:"KIKI ZAKIYAH, S.E.", no:1, suara:{"KRANGKENG":332,"KARANGAMPEL":3467,"JUNTINYUAT":618,"KEDOKAN BUNDER":1128}, total:5545},
+    {nama:"KUJEM, A.Md.Kom.", no:2, suara:{"KRANGKENG":353,"KARANGAMPEL":106,"JUNTINYUAT":907,"KEDOKAN BUNDER":110}, total:1476},
+    {nama:"MUNZIN ROZAKI", no:3, suara:{"KRANGKENG":52,"KARANGAMPEL":52,"JUNTINYUAT":74,"KEDOKAN BUNDER":81}, total:259},
+    {nama:"MOHAMMAD ZAENAL ARIFIN", no:4, suara:{"KRANGKENG":106,"KARANGAMPEL":72,"JUNTINYUAT":109,"KEDOKAN BUNDER":490}, total:777},
+    {nama:"IRFANUDIN, S.Sos.I.", no:5, suara:{"KRANGKENG":26,"KARANGAMPEL":34,"JUNTINYUAT":159,"KEDOKAN BUNDER":43}, total:262},
+    {nama:"KURESIN", no:6, suara:{"KRANGKENG":3,"KARANGAMPEL":13,"JUNTINYUAT":20,"KEDOKAN BUNDER":11}, total:47},
+    {nama:"WILLY ASTUTI WULANDARI", no:7, suara:{"KRANGKENG":46,"KARANGAMPEL":9,"JUNTINYUAT":11,"KEDOKAN BUNDER":12}, total:78},
+    {nama:"MUHAMAD IBNUULA, S.H.", no:8, suara:{"KRANGKENG":47,"KARANGAMPEL":13,"JUNTINYUAT":11,"KEDOKAN BUNDER":23}, total:94}
+  ],
+  "PDIP":[
+    {nama:"SUHENDRI, S.H.", no:1, suara:{"KRANGKENG":446,"KARANGAMPEL":600,"JUNTINYUAT":2739,"KEDOKAN BUNDER":261}, total:4046},
+    {nama:"BASIRUN", no:2, suara:{"KRANGKENG":1684,"KARANGAMPEL":101,"JUNTINYUAT":96,"KEDOKAN BUNDER":383}, total:2264},
+    {nama:"WANIRIH", no:3, suara:{"KRANGKENG":5567,"KARANGAMPEL":750,"JUNTINYUAT":1123,"KEDOKAN BUNDER":457}, total:7897},
+    {nama:"JUNAIKO", no:4, suara:{"KRANGKENG":265,"KARANGAMPEL":213,"JUNTINYUAT":1910,"KEDOKAN BUNDER":167}, total:2555},
+    {nama:"AMAN, S.H.", no:5, suara:{"KRANGKENG":56,"KARANGAMPEL":1239,"JUNTINYUAT":75,"KEDOKAN BUNDER":429}, total:1799},
+    {nama:"SUSANA OKTOVIANI, M.Pd.", no:6, suara:{"KRANGKENG":252,"KARANGAMPEL":1445,"JUNTINYUAT":1758,"KEDOKAN BUNDER":191}, total:3646},
+    {nama:"ABDUL BASIT", no:7, suara:{"KRANGKENG":52,"KARANGAMPEL":106,"JUNTINYUAT":22,"KEDOKAN BUNDER":614}, total:794},
+    {nama:"FAUZI FEBRIANTONO", no:8, suara:{"KRANGKENG":122,"KARANGAMPEL":212,"JUNTINYUAT":107,"KEDOKAN BUNDER":2089}, total:2530}
+  ],
+  "GOLKAR":[
+    {nama:"IBNU RISMAN SYAH", no:1, suara:{"KRANGKENG":1493,"KARANGAMPEL":2495,"JUNTINYUAT":2358,"KEDOKAN BUNDER":741}, total:7087},
+    {nama:"H. DUROSID", no:2, suara:{"KRANGKENG":1006,"KARANGAMPEL":1653,"JUNTINYUAT":5017,"KEDOKAN BUNDER":1908}, total:9584},
+    {nama:"NURWAHYUNI, S.H., M.H.", no:3, suara:{"KRANGKENG":71,"KARANGAMPEL":77,"JUNTINYUAT":364,"KEDOKAN BUNDER":62}, total:574},
+    {nama:"TUTI ALAWIYAH, S.H.", no:4, suara:{"KRANGKENG":324,"KARANGAMPEL":845,"JUNTINYUAT":1498,"KEDOKAN BUNDER":1140}, total:3807},
+    {nama:"H. ABDUL MUNIR AMARI, S.Pd.I.", no:5, suara:{"KRANGKENG":200,"KARANGAMPEL":225,"JUNTINYUAT":101,"KEDOKAN BUNDER":667}, total:1193},
+    {nama:"PADI", no:6, suara:{"KRANGKENG":9,"KARANGAMPEL":6,"JUNTINYUAT":15,"KEDOKAN BUNDER":13}, total:43},
+    {nama:"RIZAL SUKMA MUSTIKA", no:7, suara:{"KRANGKENG":8,"KARANGAMPEL":14,"JUNTINYUAT":82,"KEDOKAN BUNDER":12}, total:116},
+    {nama:"RUDIYANTO BIN NANA SANARA, S.Ak.", no:8, suara:{"KRANGKENG":38,"KARANGAMPEL":91,"JUNTINYUAT":528,"KEDOKAN BUNDER":16}, total:673}
+  ],
+  "DEMOKRAT":[
+    {nama:"H. NICO ANTONIO, S.T.", no:1, suara:{"KRANGKENG":263,"KARANGAMPEL":5083,"JUNTINYUAT":628,"KEDOKAN BUNDER":349}, total:6323},
+    {nama:"AYU WANDIRA", no:2, suara:{"KRANGKENG":38,"KARANGAMPEL":80,"JUNTINYUAT":175,"KEDOKAN BUNDER":15}, total:308},
+    {nama:"ACUNG SUNARTA, S.Pd.", no:3, suara:{"KRANGKENG":19,"KARANGAMPEL":42,"JUNTINYUAT":24,"KEDOKAN BUNDER":3}, total:88},
+    {nama:"ANDRI", no:4, suara:{"KRANGKENG":63,"KARANGAMPEL":25,"JUNTINYUAT":21,"KEDOKAN BUNDER":16}, total:125},
+    {nama:"TARYONO", no:5, suara:{"KRANGKENG":21,"KARANGAMPEL":12,"JUNTINYUAT":148,"KEDOKAN BUNDER":4}, total:185},
+    {nama:"HENNY OCTIANAH", no:6, suara:{"KRANGKENG":17,"KARANGAMPEL":35,"JUNTINYUAT":9,"KEDOKAN BUNDER":8}, total:69},
+    {nama:"HISYAMUDDIN", no:7, suara:{"KRANGKENG":139,"KARANGAMPEL":6,"JUNTINYUAT":5,"KEDOKAN BUNDER":2}, total:152},
+    {nama:"KUSWANTO PUJIONTO, S.H.", no:8, suara:{"KRANGKENG":2042,"KARANGAMPEL":331,"JUNTINYUAT":191,"KEDOKAN BUNDER":46}, total:2610}
+  ],
+  "BURUH":[
+    {nama:"MAHMUD ZULFIKAR RACHMAN, S.S.", no:1, suara:{"KRANGKENG":16,"KARANGAMPEL":23,"JUNTINYUAT":78,"KEDOKAN BUNDER":44}, total:161},
+    {nama:"ADE RIPAI", no:2, suara:{"KRANGKENG":30,"KARANGAMPEL":64,"JUNTINYUAT":22,"KEDOKAN BUNDER":10}, total:126},
+    {nama:"SYAKHSHIYATUS SYIPAA UR RACHMAN", no:3, suara:{"KRANGKENG":5,"KARANGAMPEL":8,"JUNTINYUAT":9,"KEDOKAN BUNDER":7}, total:29}
+  ],
+  "GELORA":[
+    {nama:"SUYANTO, S.Pd.", no:1, suara:{"KRANGKENG":490,"KARANGAMPEL":26,"JUNTINYUAT":79,"KEDOKAN BUNDER":87}, total:682},
+    {nama:"Drs. SLAMET", no:2, suara:{"KRANGKENG":4,"KARANGAMPEL":41,"JUNTINYUAT":12,"KEDOKAN BUNDER":7}, total:64},
+    {nama:"LINA PUJIATI", no:3, suara:{"KRANGKENG":12,"KARANGAMPEL":2,"JUNTINYUAT":2,"KEDOKAN BUNDER":7}, total:23},
+    {nama:"JOJO DIHARJO", no:4, suara:{"KRANGKENG":6,"KARANGAMPEL":4,"JUNTINYUAT":7,"KEDOKAN BUNDER":1}, total:18},
+    {nama:"MURDAKA", no:5, suara:{"KRANGKENG":5,"KARANGAMPEL":4,"JUNTINYUAT":1,"KEDOKAN BUNDER":9}, total:19},
+    {nama:"LENI MARLINA", no:6, suara:{"KRANGKENG":4,"KARANGAMPEL":2,"JUNTINYUAT":5,"KEDOKAN BUNDER":3}, total:14},
+    {nama:"USTADI", no:7, suara:{"KRANGKENG":17,"KARANGAMPEL":22,"JUNTINYUAT":3,"KEDOKAN BUNDER":9}, total:51},
+    {nama:"KUSNAL ARIFIN", no:8, suara:{"KRANGKENG":58,"KARANGAMPEL":3,"JUNTINYUAT":2,"KEDOKAN BUNDER":10}, total:73}
+  ],
+  "PKS":[
+    {nama:"SUBKI, S.Pd.I.", no:1, suara:{"KRANGKENG":413,"KARANGAMPEL":183,"JUNTINYUAT":119,"KEDOKAN BUNDER":248}, total:963},
+    {nama:"SODIKIN", no:2, suara:{"KRANGKENG":28,"KARANGAMPEL":104,"JUNTINYUAT":32,"KEDOKAN BUNDER":25}, total:189},
+    {nama:"MASRUROH", no:3, suara:{"KRANGKENG":252,"KARANGAMPEL":71,"JUNTINYUAT":27,"KEDOKAN BUNDER":28}, total:378},
+    {nama:"CARMADI", no:4, suara:{"KRANGKENG":105,"KARANGAMPEL":8,"JUNTINYUAT":11,"KEDOKAN BUNDER":11}, total:135},
+    {nama:"LAIHAH, S.Ag.", no:5, suara:{"KRANGKENG":13,"KARANGAMPEL":18,"JUNTINYUAT":270,"KEDOKAN BUNDER":10}, total:311},
+    {nama:"IIS NURSISWOYO", no:6, suara:{"KRANGKENG":7,"KARANGAMPEL":13,"JUNTINYUAT":27,"KEDOKAN BUNDER":71}, total:118},
+    {nama:"SOFIYANAH BINTI ONIH", no:7, suara:{"KRANGKENG":14,"KARANGAMPEL":20,"JUNTINYUAT":173,"KEDOKAN BUNDER":8}, total:215},
+    {nama:"DIDI SUMARDI", no:8, suara:{"KRANGKENG":20,"KARANGAMPEL":207,"JUNTINYUAT":51,"KEDOKAN BUNDER":21}, total:299}
+  ],
+  "PKN":[], // Tidak ada caleg
+  "HANURA":[
+    {nama:"TARILAH", no:1, suara:{"KRANGKENG":101,"KARANGAMPEL":50,"JUNTINYUAT":279,"KEDOKAN BUNDER":212}, total:642},
+    {nama:"AKHMAD YANI", no:2, suara:{"KRANGKENG":669,"KARANGAMPEL":262,"JUNTINYUAT":1991,"KEDOKAN BUNDER":530}, total:3452},
+    {nama:"ERNI KOMALASARI", no:3, suara:{"KRANGKENG":29,"KARANGAMPEL":16,"JUNTINYUAT":40,"KEDOKAN BUNDER":12}, total:97},
+    {nama:"SARIFUDIN", no:4, suara:{"KRANGKENG":41,"KARANGAMPEL":5,"JUNTINYUAT":14,"KEDOKAN BUNDER":16}, total:76},
+    {nama:"ATI MUSTIATI", no:5, suara:{"KRANGKENG":4,"KARANGAMPEL":1,"JUNTINYUAT":10,"KEDOKAN BUNDER":5}, total:20}
+  ]
+};
+
+const PARTai_URUT = ["PKB","GERINDRA","PDIP","GOLKAR","DEMOKRAT","BURUH","GELORA","PKS","PKN","HANURA"];
+const PARTai_NAMA = {
+  "PKB":"PKB","GERINDRA":"Gerindra","PDIP":"PDI Perjuangan","GOLKAR":"Golkar",
+  "DEMOKRAT":"Demokrat","BURUH":"Buruh","GELORA":"Gelora","PKS":"PKS",
+  "PKN":"PKN","HANURA":"Hanura"
+};
+const ALOKASI_KURSI = 8; // estimasi
+
+// ============================================================
+// KALKULASI
+// ============================================================
+function sum(arr){return arr.reduce((a,b)=>a+b,0);}
+
+const TOTAL_SAH = {};
+KEC.forEach(k=>{
+  TOTAL_SAH[k] = sum(PARTai_URUT.map(p => SUARA_PARTAI[p][k]));
+});
+
+const TOTAL_SAH_DAPIL = sum(KEC.map(k=>TOTAL_SAH[k]));
+
+const AGREGAT_PARTAI = {};
+PARTai_URUT.forEach(p=>{
+  AGREGAT_PARTAI[p] = sum(KEC.map(k=>SUARA_PARTAI[p][k]));
+});
+
+const DPT_DAPIL = sum(KEC.map(k=>DATA_PEMILIH[k].dpt));
+const GUNA_DAPIL = sum(KEC.map(k=>DATA_PEMILIH[k].guna));
+
+// Pemenang per kecamatan
+function getWinner(k){
+  let best=null, bestV=-1;
+  PARTai_URUT.forEach(p=>{
+    if(SUARA_PARTAI[p][k] > bestV){bestV=SUARA_PARTAI[p][k]; best=p;}
+  });
+  return {partai:best, suara:bestV, total:TOTAL_SAH[k], persen:(bestV/TOTAL_SAH[k]*100)};
+}
+
+// Sainte-Laguë untuk alokasi kursi
+function sainteLague(votes, seats){
+  const parties = Object.keys(votes).filter(p=>votes[p]>0);
+  const quotients = [];
+  parties.forEach(p=>{
+    for(let d=1; d<=seats*2; d+=2){
+      quotients.push({partai:p, q:votes[p]/d, d:d});
+    }
+  });
+  quotients.sort((a,b)=>b.q-a.q);
+  const winners = quotients.slice(0,seats);
+  const kursi = {};
+  parties.forEach(p=>kursi[p]=0);
+  winners.forEach(w=>kursi[w.partai]++);
+  return kursi;
+}
+
+const KURSI_PART = sainteLague(AGREGAT_PARTAI, ALOKASI_KURSI);
+
+// Estimasi caleg terpilih: caleg dengan suara terbanyak di partainya, sejumlah kursi partai
+const TERPILIH = {};
+Object.keys(KURSI_PART).forEach(p=>{
+  if(KURSI_PART[p]>0 && CALEG[p]){
+    const sorted = [...CALEG[p]].sort((a,b)=>b.total-a.total);
+    TERPILIH[p] = sorted.slice(0, KURSI_PART[p]);
+  }
+});
+
+// Ranking caleg global untuk KPI
+const ALL_CALEG = [];
+PARTai_URUT.forEach(p=>{
+  if(CALEG[p]) CALEG[p].forEach(c=>ALL_CALEG.push({...c, partai:p}));
+});
+ALL_CALEG.sort((a,b)=>b.total-a.total);
+const TOP_CALEG = ALL_CALEG[0];
+
+// ============================================================
+// RENDER
+// ============================================================
+// KPI
+document.getElementById('mast-total').textContent = TOTAL_SAH_DAPIL.toLocaleString('id-ID');
+document.getElementById('kpi-winner').textContent = PARTai_NAMA["PKB"];
+document.getElementById('kpi-winner-sub').textContent = AGREGAT_PARTAI["PKB"].toLocaleString('id-ID') + ' suara · ' + (AGREGAT_PARTAI["PKB"]/TOTAL_SAH_DAPIL*100).toFixed(1) + '%';
+document.getElementById('kpi-topcaleg').textContent = TOP_CALEG.nama.split(',')[0];
+document.getElementById('kpi-topcaleg-sub').textContent = PARTai_NAMA[TOP_CALEG.partai] + ' · ' + TOP_CALEG.total.toLocaleString('id-ID') + ' suara';
+document.getElementById('kpi-part').textContent = (GUNA_DAPIL/DPT_DAPIL*100).toFixed(1) + '%';
+document.getElementById('kpi-part-sub').textContent = GUNA_DAPIL.toLocaleString('id-ID') + ' dari ' + DPT_DAPIL.toLocaleString('id-ID') + ' DPT';
+document.getElementById('nav-caleg-count').textContent = ALL_CALEG.length + ' Caleg';
+
+// Legenda
+const legendEl = document.getElementById('legend');
+legendEl.innerHTML = PARTai_URUT.map(p=>`<div class="leg-item"><span class="leg-sw c-${p}" style="background:var(--c)"></span>${PARTai_NAMA[p]}</div>`).join('');
+
+// Kartogram
+let currentMode = 'winner';
+let selectedKec = null;
+
+function renderKartogram(){
+  const el = document.getElementById('kartogram');
+  const maxSah = Math.max(...KEC.map(k=>TOTAL_SAH[k]));
+  el.innerHTML = KEC.map(k=>{
+    const sah = TOTAL_SAH[k];
+    const flex = Math.max(1, Math.round(sah/maxSah*3));
+    let color, label, val, pct;
+    if(currentMode==='winner'){
+      const w = getWinner(k);
+      color = getCSSParty(w.partai);
+      label = PARTai_NAMA[w.partai];
+      val = w.suara;
+      pct = w.persen;
+    } else if(currentMode==='partisipasi'){
+      const p = DATA_PEMILIH[k];
+      const pctVal = p.guna/p.dpt*100;
+      color = `hsl(${Math.round(pctVal*2)}, 60%, 45%)`;
+      label = 'Partisipasi';
+      val = p.guna;
+      pct = pctVal;
+    } else {
+      const suara = SUARA_PARTAI[currentMode][k];
+      color = getCSSParty(currentMode);
+      label = PARTai_NAMA[currentMode];
+      val = suara;
+      pct = suara/sah*100;
+    }
+    const sel = selectedKec===k ? 'selected' : '';
+    return `<div class="kec-card ${sel}" data-kec="${k}" style="grid-row: span ${flex}">
+      <div class="kec-name">${k}</div>
+      <div class="kec-winner">${label}</div>
+      <div class="kec-bar" style="background:${color}"></div>
+      <div class="kec-stat">${val.toLocaleString('id-ID')} suara · ${pct.toFixed(1)}%</div>
+      <div class="kec-pct">${pct.toFixed(1)}%</div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.kec-card').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      selectedKec = el.dataset.kec;
+      renderKartogram();
+      renderDetail(selectedKec);
+    });
+  });
+}
+
+function getCSSParty(p){
+  const map = {
+    "PKB":"#0f8a4f","GERINDRA":"#d62027","PDIP":"#a31d29","GOLKAR":"#f7c61b",
+    "DEMOKRAT":"#0a4a83","BURUH":"#7a3a0a","GELORA":"#0d8a8a","PKS":"#16683e",
+    "PKN":"#5e3997","HANURA":"#b86a00"
+  };
+  return map[p]||'#999';
+}
+
+// Detail panel
+function renderDetail(kec){
+  if(!kec){
+    document.getElementById('d-name').textContent = 'Dapil 2 Indramayu';
+    document.getElementById('d-tag').textContent = '4 Kecamatan';
+    document.getElementById('d-sub').textContent = 'Pilih kecamatan pada kartogram untuk melihat rincian.';
+    document.getElementById('d-pemilih').innerHTML = '';
+    document.getElementById('d-suara-meta').textContent = '10 Partai Tersedia';
+    renderPartaiTable(null);
+    return;
+  }
+  const p = DATA_PEMILIH[kec];
+  document.getElementById('d-name').textContent = kec;
+  document.getElementById('d-tag').textContent = 'Dapil 2';
+  document.getElementById('d-sub').textContent = `Total suara sah: ${TOTAL_SAH[kec].toLocaleString('id-ID')} · DPT: ${p.dpt.toLocaleString('id-ID')}`;
+  document.getElementById('d-pemilih').innerHTML = `
+    <div class="pmlh-cell"><div class="pmlh-l">DPT</div><div class="pmlh-v">${p.dpt.toLocaleString('id-ID')}</div></div>
+    <div class="pmlh-cell"><div class="pmlh-l">Pengguna</div><div class="pmlh-v">${p.guna.toLocaleString('id-ID')}</div></div>
+    <div class="pmlh-cell"><div class="pmlh-l">Partisipasi</div><div class="pmlh-v">${(p.guna/p.dpt*100).toFixed(1)}%</div></div>
+  `;
+  renderPartaiTable(kec);
+}
+
+function renderPartaiTable(kec){
+  const tbody = document.getElementById('d-tbody');
+  const rows = PARTai_URUT.map(p=>{
+    const suara = kec ? SUARA_PARTAI[p][kec] : AGREGAT_PARTAI[p];
+    const total = kec ? TOTAL_SAH[kec] : TOTAL_SAH_DAPIL;
+    const pct = suara/total*100;
+    const maxSuara = kec ? Math.max(...PARTai_URUT.map(x=>SUARA_PARTAI[x][kec])) : Math.max(...PARTai_URUT.map(x=>AGREGAT_PARTAI[x]));
+    const barW = suara/maxSuara*100;
+    const kursi = kec ? null : KURSI_PART[p];
+    const kursiCell = kec ? '<span class="p-kursi zero">–</span>' :
+      (kursi>0 ? `<span class="p-kursi">${kursi}</span>` : '<span class="p-kursi zero">0</span>');
+    return `<tr>
+      <td class="p-rank">${PARTai_URUT.indexOf(p)+1}</td>
+      <td><span class="p-swatch c-${p}"></span><span class="p-name">${PARTai_NAMA[p]}</span></td>
+      <td><div class="p-bar-wrap"><div class="p-bar c-${p}" style="width:${barW}%"></div></div></td>
+      <td class="p-vote">${suara.toLocaleString('id-ID')}</td>
+      <td class="p-pct">${pct.toFixed(1)}%</td>
+      <td>${kursiCell}</td>
+    </tr>`;
+  }).join('');
+  tbody.innerHTML = rows;
+}
+
+// Tabel pemenang kecamatan
+document.getElementById('kec-tbody').innerHTML = KEC.map(k=>{
+  const w = getWinner(k);
+  const p = DATA_PEMILIH[k];
+  return `<tr>
+    <td><b>${k}</b></td>
+    <td><span class="p-swatch c-${w.partai}"></span>${PARTai_NAMA[w.partai]}</td>
+    <td class="p-vote">${w.suara.toLocaleString('id-ID')}</td>
+    <td class="p-pct">${w.persen.toFixed(1)}%</td>
+    <td class="p-vote">${w.total.toLocaleString('id-ID')}</td>
+    <td class="p-vote">${p.dpt.toLocaleString('id-ID')}</td>
+    <td class="p-pct">${(p.guna/p.dpt*100).toFixed(1)}%</td>
+  </tr>`;
+}).join('');
+
+// Mode kontrol
+document.querySelectorAll('.map-ctrl').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.map-ctrl').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMode = btn.dataset.mode;
+    renderKartogram();
+  });
+});
+
+// Dapil view
+function renderDapilView(){
+  const sorted = [...PARTai_URUT].sort((a,b)=>AGREGAT_PARTAI[b]-AGREGAT_PARTAI[a]);
+  const maxV = AGREGAT_PARTAI[sorted[0]];
+  const totalKursi = ALOKASI_KURSI;
+  const seatsRow = Object.keys(KURSI_PART).flatMap(p=>{
+    return Array(KURSI_PART[p]).fill(`<div class="kursi-seat c-${p}" style="background:${getCSSParty(p)}" title="${PARTai_NAMA[p]}">${PARTai_NAMA[p].substring(0,3)}</div>`).join('');
+  }).join('');
+  document.getElementById('dapil-content').innerHTML = `
+    <div class="story" style="margin-bottom:18px">
+      <h3>PKB memimpin, PDIP &amp; Golkar mengikuti.</h3>
+      <p>Dari <b>${TOTAL_SAH_DAPIL.toLocaleString('id-ID')}</b> suara sah, <b>PKB</b> meraih <b>${AGREGAT_PARTAI["PKB"].toLocaleString('id-ID')}</b> suara (${(AGREGAT_PARTAI["PKB"]/TOTAL_SAH_DAPIL*100).toFixed(1)}%), disusul PDIP ${AGREGAT_PARTAI["PDIP"].toLocaleString('id-ID')} dan Golkar ${AGREGAT_PARTAI["GOLKAR"].toLocaleString('id-ID')}. Estimasi Sainte-Laguë dengan ${totalKursi} kursi: <b>PKB ${KURSI_PART["PKB"]||0}</b>, PDIP ${KURSI_PART["PDIP"]||0}, Golkar ${KURSI_PART["GOLKAR"]||0}, Demokrat ${KURSI_PART["DEMOKRAT"]||0}.</p>
+    </div>
+    <div class="sect-h"><div class="sect-t">Perolehan Suara Dapil 2</div><div class="sect-meta">10 partai</div></div>
+    <table class="ptable" style="margin-bottom:24px">
+      <thead><tr><th style="width:22px"></th><th>Partai</th><th class="r" style="width:40%">Suara</th><th class="r" style="width:60px">%</th><th class="r" style="width:50px">Kursi*</th></tr></thead>
+      <tbody>${sorted.map((p,i)=>{
+        const v = AGREGAT_PARTAI[p];
+        const w = v/maxV*100;
+        const k = KURSI_PART[p]||0;
+        return `<tr class="${k>0?'winner':''}">
+          <td class="p-rank">${i+1}</td>
+          <td><span class="p-swatch c-${p}"></span><span class="p-name">${PARTai_NAMA[p]}</span></td>
+          <td><div class="p-bar-wrap"><div class="p-bar c-${p}" style="width:${w}%"></div></div></td>
+          <td class="p-vote">${v.toLocaleString('id-ID')}</td>
+          <td class="p-pct">${(v/TOTAL_SAH_DAPIL*100).toFixed(1)}%</td>
+          <td>${k>0?`<span class="p-kursi">${k}</span>`:'<span class="p-kursi zero">0</span>'}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+    <div class="sect-h"><div class="sect-t">Estimasi Kursi Dapil 2</div><div class="sect-meta">${totalKursi} kursi · Sainte-Laguë</div></div>
+    <div class="kursi-row">${seatsRow}</div>
+  `;
+}
+
+// Caleg view
+function renderCalegView(){
+  const partaiSel = document.getElementById('filter-partai');
+  partaiSel.innerHTML = '<option value="">Semua Partai</option>' + PARTai_URUT.map(p=>`<option value="${p}">${PARTai_NAMA[p]}</option>`).join('');
+  applyCalegFilter();
+}
+
+function applyCalegFilter(){
+  const pF = document.getElementById('filter-partai').value;
+  const nF = document.getElementById('filter-nama').value.toLowerCase();
+  const tF = document.getElementById('filter-terpilih').value;
+
+  const terpilihSet = new Set();
+  Object.keys(TERPILIH).forEach(p=>TERPILIH[p].forEach(c=>terpilihSet.add(c.nama)));
+
+  let items = [];
+  PARTai_URUT.forEach(p=>{
+    if(!CALEG[p]) return;
+    if(pF && pF!==p) return;
+    CALEG[p].forEach(c=>{
+      if(nF && !c.nama.toLowerCase().includes(nF)) return;
+      const isTer = terpilihSet.has(c.nama);
+      if(tF==='1' && !isTer) return;
+      if(tF==='0' && isTer) return;
+      items.push({...c, partai:p, terpilih:isTer});
+    });
+  });
+  items.sort((a,b)=>b.total-a.total);
+
+  document.getElementById('caleg-count').textContent = `${items.length} caleg ditampilkan`;
+  document.getElementById('caleg-grid').innerHTML = items.map(c=>{
+    const maxKec = Math.max(...Object.values(c.suara));
+    const bars = KEC.map(k=>{
+      const v = c.suara[k]||0;
+      return `<div class="cc-bar">
+        <span class="cc-bar-name">${k.toLowerCase()}</span>
+        <div class="cc-bar-track"><div class="cc-bar-fill c-${c.partai}" style="width:${maxKec?v/maxKec*100:0}%"></div></div>
+        <span class="cc-bar-val">${v.toLocaleString('id-ID')}</span>
+      </div>`;
+    }).join('');
+    return `<div class="caleg-card ${c.terpilih?'elected':''}">
+      <div class="cc-rank">No. ${c.no} · ${PARTai_NAMA[c.partai]}</div>
+      <div class="cc-name">${c.nama}</div>
+      <div class="cc-total">${c.total.toLocaleString('id-ID')}</div>
+      <div class="cc-total-l">Total Suara</div>
+      <div class="cc-bars">${bars}</div>
+    </div>`;
+  }).join('');
+}
+
+['filter-partai','filter-nama','filter-terpilih'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', applyCalegFilter);
+  document.getElementById(id).addEventListener('change', applyCalegFilter);
+});
+
+// Terpilih view
+function renderTerpilihView(){
+  const rows = [];
+  Object.keys(TERPILIH).forEach(p=>{
+    TERPILIH[p].forEach(c=>rows.push({...c, partai:p}));
+  });
+  rows.sort((a,b)=>b.total-a.total);
+  document.getElementById('terpilih-tbody').innerHTML = rows.map((c,i)=>`
+    <tr>
+      <td class="t-rank">${i+1}</td>
+      <td class="t-nama">${c.nama}</td>
+      <td><span class="p-swatch c-${c.partai}"></span>${PARTai_NAMA[c.partai]}</td>
+      <td>${c.no}</td>
+      <td class="p-vote">${c.total.toLocaleString('id-ID')}</td>
+    </tr>
+  `).join('');
+}
+
+// Nav
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+  });
+});
+
+// Init
+renderKartogram();
+renderDetail(null);
+renderDapilView();
+renderCalegView();
+renderTerpilihView();
+</script>
+</body>
+</html>
