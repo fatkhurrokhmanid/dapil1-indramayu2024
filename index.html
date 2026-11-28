@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Petapolitik Indramayu 2 · DPRD 2024</title>
+<title>Petapolitik Indramayu 1 · DPRD 2024</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,11 +14,9 @@
     --gold: #c8923a; --grid: rgba(26,24,18,0.08); --shadow: rgba(26,24,18,0.12);
   }
   .c-PKB{--c:#0f8a4f}.c-GERINDRA{--c:#d62027}.c-PDIP{--c:#a31d29}
-  .c-GOLKAR{--c:#f7c61b}.c-DEMOKRAT{--c:#0a4a83}.c-BURUH{--c:#7a3a0a}
-  .c-GELORA{--c:#0d8a8a}.c-PKS{--c:#16683e}.c-PKN{--c:#5e3997}
-  .c-HANURA{--c:#b86a00}.c-GARUDA{--c:#2b3a55}.c-PAN{--c:#1473b3}
-  .c-PBB{--c:#0a5c3a}.c-PSI{--c:#c81e2f}
-  .c-PERINDO{--c:#1a7ab8}.c-PPP{--c:#0b6c3a}.c-UMMAT{--c:#2a3458}
+  .c-GOLKAR{--c:#f7c61b}.c-NASDEM{--c:#1a9bb5}.c-DEMOKRAT{--c:#0a4a83}
+  .c-PKS{--c:#16683e}.c-HANURA{--c:#b86a00}.c-PSI{--c:#c81e2f}
+  .c-PERINDO{--c:#1a7ab8}.c-PPP{--c:#0b6c3a}
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--paper); color: var(--ink); }
   body {
@@ -141,25 +139,21 @@
   <header class="masthead">
     <div class="mast-row">
       <div>
-        <div class="mast-meta">Hasil Pemilihan Umum · DPRD Kabupaten Indramayu · Dapil 2 · Februari 2024</div>
-        <h1 class="title">Petapolitik <em>Indramayu 2</em></h1>
-        <div class="subtitle">Krangkeng · Karangampel · Juntinyuat · Kedokan Bunder — 10 partai tersedia</div>
+        <div class="mast-meta">Hasil Pemilihan Umum · DPRD Kabupaten Indramayu · Dapil 1 · Februari 2024</div>
+        <h1 class="title">Petapolitik <em>Indramayu 1</em></h1>
+        <div class="subtitle">Balongan · Indramayu · Sindang · Cantigi · Lohbener · Arahan · Pasekan — 11 partai</div>
       </div>
       <div class="mast-stat">
-        Total Suara Sah Dapil 2
+        Total Suara Sah Dapil 1
         <b id="mast-total">—</b>
-        4 Kecamatan · 1 Dapil · 10 Partai Tersedia
+        7 Kecamatan · 1 Dapil · 11 Partai
       </div>
     </div>
   </header>
 
-  <div class="warning">
-    <strong>⚠️ Catatan Data:</strong> File DB1 yang tersedia hanya memuat <b>10 dari 18 partai</b> (PKB, Gerindra, PDIP, Golkar, Demokrat, Buruh, Gelora, PKS, PKN, Hanura). Suara 8 partai sisanya (NasDem, Garuda, PAN, PBB, PSI, Perindo, PPP, Ummat) belum tersedia. Estimasi kursi &amp; caleg terpilih bersifat <b>sementara</b> dan dapat berubah setelah data lengkap.
-  </div>
-
   <div class="kpi">
     <div class="kpi-cell">
-      <div class="kpi-label">Pemenang Dapil 2</div>
+      <div class="kpi-label">Pemenang Dapil 1</div>
       <div class="kpi-val" id="kpi-winner">—</div>
       <div class="kpi-sub" id="kpi-winner-sub">—</div>
     </div>
@@ -174,8 +168,8 @@
       <div class="kpi-sub" id="kpi-part-sub">—</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">Alokasi Kursi Dapil 2</div>
-      <div class="kpi-val" id="kpi-kursi">8</div>
+      <div class="kpi-label">Alokasi Kursi Dapil 1</div>
+      <div class="kpi-val" id="kpi-kursi">—</div>
       <div class="kpi-sub">estimasi · perlu konfirmasi SK KPU</div>
     </div>
   </div>
@@ -184,14 +178,14 @@
     <button class="nav-btn active" data-view="peta">Peta &amp; Suara<small>Per Kecamatan</small></button>
     <button class="nav-btn" data-view="dapil">Ringkasan Dapil<small>Kursi &amp; Suara</small></button>
     <button class="nav-btn" data-view="caleg">Calon Anggota<small id="nav-caleg-count">— Caleg</small></button>
-    <button class="nav-btn" data-view="terpilih">Estimasi Terpilih<small>8 Kursi</small></button>
+    <button class="nav-btn" data-view="terpilih">Estimasi Terpilih<small id="nav-kursi-count">— Kursi</small></button>
   </nav>
 
   <!-- VIEW PETA -->
   <div class="view active" id="view-peta">
     <div class="story">
-      <h3>Empat kecamatan, satu pertarungan.</h3>
-      <p><strong>PKB</strong> memimpin perolehan suara Dapil 2 (35.830 suara) berkat dominasi di <strong>Krangkeng</strong> (Roikhatul Janah 4.352) dan <strong>Kedokan Bunder</strong> (Amroni 2.866). <strong>PDIP</strong> dan <strong>Golkar</strong> menyusul dengan basis kuat di <strong>Juntinyuat</strong> — masing-masing lewat Wanirih (5.567 di Krangkeng) dan H. Durosid (5.017 di Juntinyuat). <strong>Demokrat</strong> menempatkan H. Nico Antonio (6.323 suara) sebagai caleg terkuatnya. Klik kartu kecamatan untuk detail.</p>
+      <h3>Tujuh kecamatan, satu pertarungan.</h3>
+      <p><strong>PKB</strong> memimpin perolehan suara Dapil 1 (33.736 suara) dengan basis kuat di <strong>Indramayu</strong> (11.137 suara). <strong>Golkar</strong> menyusul di posisi kedua (62.762 suara) berkat dominasi di hampir semua kecamatan, sementara <strong>PDIP</strong> (29.225) dan <strong>Gerindra</strong> (25.867) melengkapi empat besar. <strong>PKS</strong> dan <strong>Hanura</strong> juga menunjukkan kekuatan signifikan. Klik kartu kecamatan untuk detail.</p>
     </div>
 
     <div class="grid">
@@ -203,10 +197,10 @@
         <div class="map-controls" id="map-modes">
           <button class="map-ctrl active" data-mode="winner">Pemenang</button>
           <button class="map-ctrl" data-mode="PKB">PKB</button>
-          <button class="map-ctrl" data-mode="PDIP">PDIP</button>
           <button class="map-ctrl" data-mode="GOLKAR">Golkar</button>
+          <button class="map-ctrl" data-mode="PDIP">PDIP</button>
           <button class="map-ctrl" data-mode="GERINDRA">Gerindra</button>
-          <button class="map-ctrl" data-mode="DEMOKRAT">Demokrat</button>
+          <button class="map-ctrl" data-mode="PKS">PKS</button>
           <button class="map-ctrl" data-mode="partisipasi">Partisipasi</button>
         </div>
         <div class="kartogram" id="kartogram"></div>
@@ -215,14 +209,14 @@
 
       <div class="panel" id="detail-panel">
         <div class="panel-h">
-          <div class="panel-name" id="d-name">Dapil 2 Indramayu</div>
-          <div class="panel-tag" id="d-tag">4 Kecamatan</div>
+          <div class="panel-name" id="d-name">Dapil 1 Indramayu</div>
+          <div class="panel-tag" id="d-tag">7 Kecamatan</div>
         </div>
         <div class="panel-sub" id="d-sub">Pilih kecamatan pada kartogram untuk melihat rincian per wilayah.</div>
         <div class="panel-pemilih" id="d-pemilih"></div>
         <div class="sect-h" style="margin-bottom: 8px">
           <div class="sect-t" style="font-size: 14px">Perolehan Suara Partai</div>
-          <div class="sect-meta" id="d-suara-meta">10 Partai Tersedia</div>
+          <div class="sect-meta" id="d-suara-meta">11 Partai</div>
         </div>
         <table class="ptable">
           <thead><tr>
@@ -256,8 +250,8 @@
   <div class="view" id="view-dapil">
     <div class="map-card">
       <div class="sect-h">
-        <div class="sect-t">Ringkasan Dapil 2 · Distribusi Suara &amp; Estimasi Kursi</div>
-        <div class="sect-meta">8 kursi estimasi (Sainte-Laguë)</div>
+        <div class="sect-t">Ringkasan Dapil 1 · Distribusi Suara &amp; Estimasi Kursi</div>
+        <div class="sect-meta" id="dapil-meta">— kursi estimasi (Sainte-Laguë)</div>
       </div>
       <div id="dapil-content"></div>
     </div>
@@ -266,8 +260,8 @@
   <!-- VIEW CALEG -->
   <div class="view" id="view-caleg">
     <div class="story">
-      <h3>65 calon anggota dari 10 partai.</h3>
-      <p>Setiap caleg ditampilkan dengan total perolehan suara dan sebaran per kecamatan. Tanda <strong style="color:var(--accent)">ESTIMASI TERPILIH</strong> adalah perkiraan berdasarkan metode Sainte-Laguë dengan asumsi 8 kursi Dapil 2 dan hanya memperhitungkan 10 partai yang datanya tersedia.</p>
+      <h3 id="caleg-story-h">— calon anggota dari 11 partai.</h3>
+      <p>Setiap caleg ditampilkan dengan total perolehan suara dan sebaran per kecamatan. Tanda <strong style="color:var(--accent)">ESTIMASI TERPILIH</strong> adalah perkiraan berdasarkan metode Sainte-Laguë dengan asumsi kursi Dapil 1.</p>
     </div>
     <div class="filter-row">
       <label>Partai</label>
@@ -288,8 +282,8 @@
   <!-- VIEW TERPILIH -->
   <div class="view" id="view-terpilih">
     <div class="story">
-      <h3>Estimasi 8 anggota DPRD dari Dapil 2.</h3>
-      <p>Estimasi berbasis <strong>metode Sainte-Laguë</strong> dengan 8 kursi dan hanya 10 partai tersedia. <strong>PKB diprediksi meraih 2 kursi</strong>, diikuti PDIP, Golkar, Demokrat, dan partai lain masing-masing 1 kursi. <strong>H. Durosid (Golkar)</strong> menjadi caleg suara tertinggi (9.584 suara), disusul <strong>Wanirih (PDIP)</strong> 7.897 dan <strong>Amroni (PKB)</strong> 7.475.</p>
+      <h3 id="terpilih-story-h">Estimasi anggota DPRD dari Dapil 1.</h3>
+      <p id="terpilih-story-p">Estimasi berbasis <strong>metode Sainte-Laguë</strong> dengan kursi Dapil 1. Data telah mencakup 11 partai lengkap.</p>
     </div>
     <table class="terpilih-table">
       <thead><tr>
@@ -301,132 +295,182 @@
   </div>
 
   <footer>
-    <div>SUMBER · DB1 DPRD KAB. INDRAMAYU · DAPIL 2 · 29 FEBRUARI 2024</div>
-    <div>10 PARTAI TERSEDIA · 65 CALEG · 8 KURSI ESTIMASI</div>
+    <div>SUMBER · DB1 DPRD KAB. INDRAMAYU · DAPIL 1 · 29 FEBRUARI 2024</div>
+    <div id="footer-meta">11 PARTAI · — CALEG · — KURSI ESTIMASI</div>
   </footer>
 </div>
 
 <script>
 // ============================================================
-// DATA DAPIL 2 INDRAMAYU — dari PDF DB1 + Data Demokrat
+// DATA DAPIL 1 INDRAMAYU — 11 Partai Lengkap
 // ============================================================
-const KEC = ["KRANGKENG","KARANGAMPEL","JUNTINYUAT","KEDOKAN BUNDER"];
+const KEC = ["BALONGAN","INDRAMAYU","SINDANG","CANTIGI","LOHBENER","ARAHAN","PASEKAN"];
 
 const DATA_PEMILIH = {
-  "KRANGKENG":      {dpt:51916, lk:26155, pr:25761, guna:39402},
-  "KARANGAMPEL":    {dpt:51093, lk:25699, pr:25394, guna:39187},
-  "JUNTINYUAT":     {dpt:67178, lk:33488, pr:33690, guna:50763},
-  "KEDOKAN BUNDER": {dpt:36417, lk:18378, pr:18039, guna:27082}
+  "BALONGAN":      {dpt:33364, lk:16698, pr:16666, guna:26170},
+  "INDRAMAYU":     {dpt:87050, lk:43546, pr:43504, guna:69319},
+  "SINDANG":       {dpt:41954, lk:21133, pr:20821, guna:33916},
+  "CANTIGI":       {dpt:23391, lk:11824, pr:11567, guna:17111},
+  "LOHBENER":      {dpt:43019, lk:21755, pr:21264, guna:33336},
+  "ARAHAN":        {dpt:27214, lk:13749, pr:13465, guna:20066},
+  "PASEKAN":       {dpt:20741, lk:10660, pr:10081, guna:16718}
 };
 
-// Suara partai (Total A.1 + A.2) per kecamatan
+// Suara partai (A.1 + A.2) per kecamatan — 11 Partai
 const SUARA_PARTAI = {
-  "PKB":      {"KRANGKENG":10913, "KARANGAMPEL":7957,  "JUNTINYUAT":9982,  "KEDOKAN BUNDER":6978},
-  "GERINDRA": {"KRANGKENG":1913,  "KARANGAMPEL":4518,  "JUNTINYUAT":3121,  "KEDOKAN BUNDER":2758},
-  "PDIP":     {"KRANGKENG":9768,  "KARANGAMPEL":5304,  "JUNTINYUAT":9197,  "KEDOKAN BUNDER":5297},
-  "GOLKAR":   {"KRANGKENG":3796,  "KARANGAMPEL":6108,  "JUNTINYUAT":11677, "KEDOKAN BUNDER":5488},
-  "DEMOKRAT": {"KRANGKENG":2837,  "KARANGAMPEL":6113,  "JUNTINYUAT":1471,  "KEDOKAN BUNDER":527},
-  "BURUH":    {"KRANGKENG":118,   "KARANGAMPEL":242,   "JUNTINYUAT":308,   "KEDOKAN BUNDER":138},
-  "GELORA":   {"KRANGKENG":782,   "KARANGAMPEL":142,   "JUNTINYUAT":183,   "KEDOKAN BUNDER":224},
-  "PKS":      {"KRANGKENG":1080,  "KARANGAMPEL":805,   "JUNTINYUAT":1015,  "KEDOKAN BUNDER":689},
-  "PKN":      {"KRANGKENG":29,    "KARANGAMPEL":24,    "JUNTINYUAT":29,    "KEDOKAN BUNDER":25},
-  "HANURA":   {"KRANGKENG":849,   "KARANGAMPEL":342,   "JUNTINYUAT":2339,  "KEDOKAN BUNDER":776}
+  "PKB":      {"BALONGAN":1583, "INDRAMAYU":11137, "SINDANG":3752, "CANTIGI":4496, "LOHBENER":4336, "ARAHAN":3228, "PASEKAN":5204},
+  "GERINDRA": {"BALONGAN":7675, "INDRAMAYU":6390,  "SINDANG":3721, "CANTIGI":1370, "LOHBENER":2782, "ARAHAN":3361, "PASEKAN":568},
+  "PDIP":     {"BALONGAN":4990, "INDRAMAYU":8263,  "SINDANG":3607, "CANTIGI":3109, "LOHBENER":5681, "ARAHAN":2276, "PASEKAN":1299},
+  "GOLKAR":   {"BALONGAN":5421, "INDRAMAYU":23057, "SINDANG":11315,"CANTIGI":3210, "LOHBENER":8713, "ARAHAN":5962, "PASEKAN":5084},
+  "NASDEM":   {"BALONGAN":1851, "INDRAMAYU":1637,  "SINDANG":1004, "CANTIGI":2083, "LOHBENER":1819, "ARAHAN":1001, "PASEKAN":1470},
+  "DEMOKRAT": {"BALONGAN":367,  "INDRAMAYU":2797,  "SINDANG":1506, "CANTIGI":674,  "LOHBENER":1356, "ARAHAN":610,  "PASEKAN":381},
+  "PKS":      {"BALONGAN":1087, "INDRAMAYU":5034,  "SINDANG":3286, "CANTIGI":902,  "LOHBENER":1830, "ARAHAN":637,  "PASEKAN":831},
+  "HANURA":   {"BALONGAN":76,   "INDRAMAYU":2023,  "SINDANG":1617, "CANTIGI":176,  "LOHBENER":2215, "ARAHAN":594,  "PASEKAN":154},
+  "PSI":      {"BALONGAN":161,  "INDRAMAYU":1281,  "SINDANG":328,  "CANTIGI":123,  "LOHBENER":478,  "ARAHAN":145,  "PASEKAN":285},
+  "PERINDO":  {"BALONGAN":102,  "INDRAMAYU":1089,  "SINDANG":302,  "CANTIGI":44,   "LOHBENER":779,  "ARAHAN":93,   "PASEKAN":66},
+  "PPP":      {"BALONGAN":88,   "INDRAMAYU":356,   "SINDANG":146,  "CANTIGI":69,   "LOHBENER":163,  "ARAHAN":115,  "PASEKAN":64}
 };
 
-// Caleg per partai
+// Caleg per partai — 11 Partai Lengkap
 const CALEG = {
   "PKB":[
-    {nama:"AMRONI, S.IP.", no:1, suara:{"KRANGKENG":1466,"KARANGAMPEL":2421,"JUNTINYUAT":722,"KEDOKAN BUNDER":2866}, total:7475},
-    {nama:"ROIKHATUL JANAH", no:2, suara:{"KRANGKENG":4352,"KARANGAMPEL":459,"JUNTINYUAT":190,"KEDOKAN BUNDER":721}, total:5722},
-    {nama:"Drs. H. HAYYAT, M.P.I.", no:3, suara:{"KRANGKENG":535,"KARANGAMPEL":936,"JUNTINYUAT":837,"KEDOKAN BUNDER":326}, total:2634},
-    {nama:"WAWAN NURUL ANWAR", no:4, suara:{"KRANGKENG":340,"KARANGAMPEL":995,"JUNTINYUAT":2401,"KEDOKAN BUNDER":259}, total:3995},
-    {nama:"AAN ANISAH", no:5, suara:{"KRANGKENG":2235,"KARANGAMPEL":1691,"JUNTINYUAT":541,"KEDOKAN BUNDER":969}, total:5436},
-    {nama:"SADORI", no:6, suara:{"KRANGKENG":101,"KARANGAMPEL":31,"JUNTINYUAT":32,"KEDOKAN BUNDER":22}, total:186},
-    {nama:"H. KHARIRIN", no:7, suara:{"KRANGKENG":34,"KARANGAMPEL":128,"JUNTINYUAT":47,"KEDOKAN BUNDER":24}, total:233},
-    {nama:"TAUFIQ ZAENAL MUSTOFA", no:8, suara:{"KRANGKENG":547,"KARANGAMPEL":248,"JUNTINYUAT":3910,"KEDOKAN BUNDER":749}, total:5454}
+    {nama:"AKHMAD MUJANI NUR, S.H.I.", no:1, suara:{"BALONGAN":595,"INDRAMAYU":4137,"SINDANG":510,"CANTIGI":639,"LOHBENER":1136,"ARAHAN":237,"PASEKAN":1132}, total:8386},
+    {nama:"EKA ZAKARIA", no:2, suara:{"BALONGAN":68,"INDRAMAYU":1506,"SINDANG":615,"CANTIGI":29,"LOHBENER":55,"ARAHAN":73,"PASEKAN":71}, total:2417},
+    {nama:"HJ. INAH HIDAYATI", no:3, suara:{"BALONGAN":95,"INDRAMAYU":1704,"SINDANG":807,"CANTIGI":2753,"LOHBENER":481,"ARAHAN":1682,"PASEKAN":1669}, total:9191},
+    {nama:"SYARIF HAMDAN", no:4, suara:{"BALONGAN":61,"INDRAMAYU":464,"SINDANG":97,"CANTIGI":43,"LOHBENER":96,"ARAHAN":63,"PASEKAN":264}, total:1088},
+    {nama:"H. BASORI", no:5, suara:{"BALONGAN":119,"INDRAMAYU":608,"SINDANG":192,"CANTIGI":354,"LOHBENER":410,"ARAHAN":198,"PASEKAN":43}, total:1924},
+    {nama:"LAELI KAMALIYAH", no:6, suara:{"BALONGAN":16,"INDRAMAYU":55,"SINDANG":29,"CANTIGI":6,"LOHBENER":24,"ARAHAN":11,"PASEKAN":13}, total:154},
+    {nama:"ANDRY PRAYITNA", no:7, suara:{"BALONGAN":41,"INDRAMAYU":189,"SINDANG":64,"CANTIGI":114,"LOHBENER":28,"ARAHAN":66,"PASEKAN":80}, total:582},
+    {nama:"H. ALI WARDANA, S.E.", no:8, suara:{"BALONGAN":49,"INDRAMAYU":755,"SINDANG":842,"CANTIGI":102,"LOHBENER":1368,"ARAHAN":380,"PASEKAN":1374}, total:4870},
+    {nama:"SUMIYATI", no:9, suara:{"BALONGAN":4,"INDRAMAYU":165,"SINDANG":30,"CANTIGI":6,"LOHBENER":8,"ARAHAN":13,"PASEKAN":70}, total:296},
+    {nama:"KASJAYA", no:10, suara:{"BALONGAN":3,"INDRAMAYU":22,"SINDANG":9,"CANTIGI":16,"LOHBENER":12,"ARAHAN":64,"PASEKAN":10}, total:136}
   ],
   "GERINDRA":[
-    {nama:"KIKI ZAKIYAH, S.E.", no:1, suara:{"KRANGKENG":332,"KARANGAMPEL":3467,"JUNTINYUAT":618,"KEDOKAN BUNDER":1128}, total:5545},
-    {nama:"KUJEM, A.Md.Kom.", no:2, suara:{"KRANGKENG":353,"KARANGAMPEL":106,"JUNTINYUAT":907,"KEDOKAN BUNDER":110}, total:1476},
-    {nama:"MUNZIN ROZAKI", no:3, suara:{"KRANGKENG":52,"KARANGAMPEL":52,"JUNTINYUAT":74,"KEDOKAN BUNDER":81}, total:259},
-    {nama:"MOHAMMAD ZAENAL ARIFIN", no:4, suara:{"KRANGKENG":106,"KARANGAMPEL":72,"JUNTINYUAT":109,"KEDOKAN BUNDER":490}, total:777},
-    {nama:"IRFANUDIN, S.Sos.I.", no:5, suara:{"KRANGKENG":26,"KARANGAMPEL":34,"JUNTINYUAT":159,"KEDOKAN BUNDER":43}, total:262},
-    {nama:"KURESIN", no:6, suara:{"KRANGKENG":3,"KARANGAMPEL":13,"JUNTINYUAT":20,"KEDOKAN BUNDER":11}, total:47},
-    {nama:"WILLY ASTUTI WULANDARI", no:7, suara:{"KRANGKENG":46,"KARANGAMPEL":9,"JUNTINYUAT":11,"KEDOKAN BUNDER":12}, total:78},
-    {nama:"MUHAMAD IBNUULA, S.H.", no:8, suara:{"KRANGKENG":47,"KARANGAMPEL":13,"JUNTINYUAT":11,"KEDOKAN BUNDER":23}, total:94}
+    {nama:"IPFAN SUDIAWAN", no:1, suara:{"BALONGAN":5928,"INDRAMAYU":1835,"SINDANG":849,"CANTIGI":91,"LOHBENER":253,"ARAHAN":208,"PASEKAN":117}, total:9281},
+    {nama:"KABUL KUSUMA ATMAJA, S.M.", no:2, suara:{"BALONGAN":116,"INDRAMAYU":1007,"SINDANG":286,"CANTIGI":54,"LOHBENER":117,"ARAHAN":72,"PASEKAN":45}, total:1697},
+    {nama:"HINDUN, S.Pd., M.Pd.", no:3, suara:{"BALONGAN":143,"INDRAMAYU":171,"SINDANG":81,"CANTIGI":21,"LOHBENER":80,"ARAHAN":41,"PASEKAN":19}, total:556},
+    {nama:"MARTONI, S.H., M.H.", no:4, suara:{"BALONGAN":66,"INDRAMAYU":444,"SINDANG":562,"CANTIGI":155,"LOHBENER":918,"ARAHAN":135,"PASEKAN":35}, total:2315},
+    {nama:"SYAIFUL ANWAR", no:5, suara:{"BALONGAN":40,"INDRAMAYU":163,"SINDANG":89,"CANTIGI":23,"LOHBENER":83,"ARAHAN":48,"PASEKAN":18}, total:464},
+    {nama:"LILIS HERYANI", no:6, suara:{"BALONGAN":30,"INDRAMAYU":109,"SINDANG":33,"CANTIGI":15,"LOHBENER":48,"ARAHAN":15,"PASEKAN":12}, total:262},
+    {nama:"MUHAMAD ABDUL AZIZ, S.Pd.I.", no:7, suara:{"BALONGAN":48,"INDRAMAYU":153,"SINDANG":133,"CANTIGI":39,"LOHBENER":160,"ARAHAN":188,"PASEKAN":39}, total:760},
+    {nama:"BONI RISMAYA, S.H.", no:8, suara:{"BALONGAN":11,"INDRAMAYU":189,"SINDANG":48,"CANTIGI":7,"LOHBENER":26,"ARAHAN":25,"PASEKAN":9}, total:315},
+    {nama:"NURUL FIRKATI HIDAYATI", no:9, suara:{"BALONGAN":3,"INDRAMAYU":32,"SINDANG":15,"CANTIGI":11,"LOHBENER":17,"ARAHAN":14,"PASEKAN":7}, total:99},
+    {nama:"FARIDUL FIKRI, S.Pd.", no:10, suara:{"BALONGAN":41,"INDRAMAYU":691,"SINDANG":647,"CANTIGI":550,"LOHBENER":261,"ARAHAN":2034,"PASEKAN":61}, total:4285}
   ],
   "PDIP":[
-    {nama:"SUHENDRI, S.H.", no:1, suara:{"KRANGKENG":446,"KARANGAMPEL":600,"JUNTINYUAT":2739,"KEDOKAN BUNDER":261}, total:4046},
-    {nama:"BASIRUN", no:2, suara:{"KRANGKENG":1684,"KARANGAMPEL":101,"JUNTINYUAT":96,"KEDOKAN BUNDER":383}, total:2264},
-    {nama:"WANIRIH", no:3, suara:{"KRANGKENG":5567,"KARANGAMPEL":750,"JUNTINYUAT":1123,"KEDOKAN BUNDER":457}, total:7897},
-    {nama:"JUNAIKO", no:4, suara:{"KRANGKENG":265,"KARANGAMPEL":213,"JUNTINYUAT":1910,"KEDOKAN BUNDER":167}, total:2555},
-    {nama:"AMAN, S.H.", no:5, suara:{"KRANGKENG":56,"KARANGAMPEL":1239,"JUNTINYUAT":75,"KEDOKAN BUNDER":429}, total:1799},
-    {nama:"SUSANA OKTOVIANI, M.Pd.", no:6, suara:{"KRANGKENG":252,"KARANGAMPEL":1445,"JUNTINYUAT":1758,"KEDOKAN BUNDER":191}, total:3646},
-    {nama:"ABDUL BASIT", no:7, suara:{"KRANGKENG":52,"KARANGAMPEL":106,"JUNTINYUAT":22,"KEDOKAN BUNDER":614}, total:794},
-    {nama:"FAUZI FEBRIANTONO", no:8, suara:{"KRANGKENG":122,"KARANGAMPEL":212,"JUNTINYUAT":107,"KEDOKAN BUNDER":2089}, total:2530}
+    {nama:"H. SIROJUDIN, S.P., M.Si.", no:1, suara:{"BALONGAN":3721,"INDRAMAYU":1160,"SINDANG":791,"CANTIGI":271,"LOHBENER":1721,"ARAHAN":417,"PASEKAN":272}, total:8353},
+    {nama:"PENSUS SIHOMBING, S.Sos., M.Si.", no:2, suara:{"BALONGAN":109,"INDRAMAYU":2187,"SINDANG":398,"CANTIGI":136,"LOHBENER":103,"ARAHAN":52,"PASEKAN":210}, total:3195},
+    {nama:"UUS USNAWATI, S.KM.", no:3, suara:{"BALONGAN":63,"INDRAMAYU":237,"SINDANG":305,"CANTIGI":1202,"LOHBENER":273,"ARAHAN":206,"PASEKAN":64}, total:2350},
+    {nama:"LINA HILMIA, S.H.", no:4, suara:{"BALONGAN":38,"INDRAMAYU":1116,"SINDANG":378,"CANTIGI":218,"LOHBENER":1743,"ARAHAN":291,"PASEKAN":70}, total:3854},
+    {nama:"SIHABUDIN", no:5, suara:{"BALONGAN":43,"INDRAMAYU":816,"SINDANG":241,"CANTIGI":47,"LOHBENER":73,"ARAHAN":48,"PASEKAN":67}, total:1335},
+    {nama:"SITI FATIMATU JAHRO", no:6, suara:{"BALONGAN":11,"INDRAMAYU":239,"SINDANG":87,"CANTIGI":136,"LOHBENER":333,"ARAHAN":303,"PASEKAN":17}, total:1126},
+    {nama:"MUHAMMAD KARIM ABDULLAH, S.Pi.", no:7, suara:{"BALONGAN":78,"INDRAMAYU":756,"SINDANG":704,"CANTIGI":375,"LOHBENER":238,"ARAHAN":187,"PASEKAN":221}, total:2559},
+    {nama:"NARANG KOSIM", no:8, suara:{"BALONGAN":6,"INDRAMAYU":60,"SINDANG":12,"CANTIGI":3,"LOHBENER":16,"ARAHAN":13,"PASEKAN":36}, total:146},
+    {nama:"YUSTRIANA DEWI", no:9, suara:{"BALONGAN":2,"INDRAMAYU":32,"SINDANG":9,"CANTIGI":11,"LOHBENER":21,"ARAHAN":65,"PASEKAN":3}, total:143},
+    {nama:"MEGA RAHMALIA", no:10, suara:{"BALONGAN":8,"INDRAMAYU":29,"SINDANG":20,"CANTIGI":6,"LOHBENER":14,"ARAHAN":8,"PASEKAN":7}, total:92}
   ],
   "GOLKAR":[
-    {nama:"IBNU RISMAN SYAH", no:1, suara:{"KRANGKENG":1493,"KARANGAMPEL":2495,"JUNTINYUAT":2358,"KEDOKAN BUNDER":741}, total:7087},
-    {nama:"H. DUROSID", no:2, suara:{"KRANGKENG":1006,"KARANGAMPEL":1653,"JUNTINYUAT":5017,"KEDOKAN BUNDER":1908}, total:9584},
-    {nama:"NURWAHYUNI, S.H., M.H.", no:3, suara:{"KRANGKENG":71,"KARANGAMPEL":77,"JUNTINYUAT":364,"KEDOKAN BUNDER":62}, total:574},
-    {nama:"TUTI ALAWIYAH, S.H.", no:4, suara:{"KRANGKENG":324,"KARANGAMPEL":845,"JUNTINYUAT":1498,"KEDOKAN BUNDER":1140}, total:3807},
-    {nama:"H. ABDUL MUNIR AMARI, S.Pd.I.", no:5, suara:{"KRANGKENG":200,"KARANGAMPEL":225,"JUNTINYUAT":101,"KEDOKAN BUNDER":667}, total:1193},
-    {nama:"PADI", no:6, suara:{"KRANGKENG":9,"KARANGAMPEL":6,"JUNTINYUAT":15,"KEDOKAN BUNDER":13}, total:43},
-    {nama:"RIZAL SUKMA MUSTIKA", no:7, suara:{"KRANGKENG":8,"KARANGAMPEL":14,"JUNTINYUAT":82,"KEDOKAN BUNDER":12}, total:116},
-    {nama:"RUDIYANTO BIN NANA SANARA, S.Ak.", no:8, suara:{"KRANGKENG":38,"KARANGAMPEL":91,"JUNTINYUAT":528,"KEDOKAN BUNDER":16}, total:673}
+    {nama:"Drs. H. HARYONO, M.Si.", no:1, suara:{"BALONGAN":798,"INDRAMAYU":4813,"SINDANG":1774,"CANTIGI":135,"LOHBENER":1183,"ARAHAN":361,"PASEKAN":194}, total:9258},
+    {nama:"Hj. INA SOFATUAL MARWAH, A.Md.", no:2, suara:{"BALONGAN":2678,"INDRAMAYU":1381,"SINDANG":393,"CANTIGI":353,"LOHBENER":484,"ARAHAN":667,"PASEKAN":248}, total:6204},
+    {nama:"H. TATANG SUTARDI, S.Sos., M.Si.", no:3, suara:{"BALONGAN":212,"INDRAMAYU":3076,"SINDANG":998,"CANTIGI":486,"LOHBENER":1161,"ARAHAN":885,"PASEKAN":161}, total:6979},
+    {nama:"Hj. IDAH NURYANI, S.E.", no:4, suara:{"BALONGAN":334,"INDRAMAYU":3405,"SINDANG":1528,"CANTIGI":150,"LOHBENER":2354,"ARAHAN":559,"PASEKAN":151}, total:8481},
+    {nama:"ENDANG EFFENDI, S.E., M.M.", no:5, suara:{"BALONGAN":142,"INDRAMAYU":2317,"SINDANG":3350,"CANTIGI":181,"LOHBENER":947,"ARAHAN":633,"PASEKAN":343}, total:7913},
+    {nama:"IKE SUNANI, S.Pd.", no:6, suara:{"BALONGAN":119,"INDRAMAYU":1168,"SINDANG":589,"CANTIGI":54,"LOHBENER":301,"ARAHAN":120,"PASEKAN":2841}, total:5192},
+    {nama:"SASTRO MIHARJO, S.Hut.", no:7, suara:{"BALONGAN":33,"INDRAMAYU":210,"SINDANG":71,"CANTIGI":213,"LOHBENER":172,"ARAHAN":1503,"PASEKAN":25}, total:2227},
+    {nama:"SISCA KARTIKA, S.E.", no:8, suara:{"BALONGAN":84,"INDRAMAYU":2328,"SINDANG":811,"CANTIGI":46,"LOHBENER":191,"ARAHAN":37,"PASEKAN":477}, total:3974},
+    {nama:"MASIH DIANA", no:9, suara:{"BALONGAN":5,"INDRAMAYU":66,"SINDANG":181,"CANTIGI":1147,"LOHBENER":179,"ARAHAN":170,"PASEKAN":70}, total:1818},
+    {nama:"TARSALIM", no:10, suara:{"BALONGAN":322,"INDRAMAYU":1560,"SINDANG":312,"CANTIGI":42,"LOHBENER":108,"ARAHAN":154,"PASEKAN":110}, total:2608}
+  ],
+  "NASDEM":[
+    {nama:"SRI UTAMININGSIH", no:1, suara:{"BALONGAN":55,"INDRAMAYU":182,"SINDANG":89,"CANTIGI":34,"LOHBENER":162,"ARAHAN":19,"PASEKAN":11}, total:556},
+    {nama:"BUHARNO, S.H., M.Si.", no:2, suara:{"BALONGAN":21,"INDRAMAYU":142,"SINDANG":34,"CANTIGI":40,"LOHBENER":32,"ARAHAN":10,"PASEKAN":6}, total:285},
+    {nama:"UMI UNENTI", no:3, suara:{"BALONGAN":14,"INDRAMAYU":35,"SINDANG":9,"CANTIGI":18,"LOHBENER":16,"ARAHAN":13,"PASEKAN":31}, total:136},
+    {nama:"AGUS SUTRISNO, S.H.", no:4, suara:{"BALONGAN":16,"INDRAMAYU":107,"SINDANG":27,"CANTIGI":16,"LOHBENER":38,"ARAHAN":11,"PASEKAN":3}, total:218},
+    {nama:"TAUFIQ HADI SUTRISNO", no:5, suara:{"BALONGAN":101,"INDRAMAYU":289,"SINDANG":177,"CANTIGI":1519,"LOHBENER":1032,"ARAHAN":646,"PASEKAN":79}, total:3843},
+    {nama:"AFIFAH MAWARDI, S.Sos.", no:6, suara:{"BALONGAN":1400,"INDRAMAYU":341,"SINDANG":308,"CANTIGI":25,"LOHBENER":68,"ARAHAN":10,"PASEKAN":54}, total:2206},
+    {nama:"LUSIANA", no:7, suara:{"BALONGAN":6,"INDRAMAYU":18,"SINDANG":2,"CANTIGI":2,"LOHBENER":5,"ARAHAN":1,"PASEKAN":2}, total:36},
+    {nama:"BUWAJIONO SUHERMAN", no:8, suara:{"BALONGAN":3,"INDRAMAYU":10,"SINDANG":12,"CANTIGI":89,"LOHBENER":6,"ARAHAN":15,"PASEKAN":5}, total:140},
+    {nama:"PULUNG KRISNA SETYABUDHI", no:9, suara:{"BALONGAN":0,"INDRAMAYU":9,"SINDANG":6,"CANTIGI":8,"LOHBENER":3,"ARAHAN":9,"PASEKAN":2}, total:37},
+    {nama:"NASITO ABDULLAH", no:10, suara:{"BALONGAN":7,"INDRAMAYU":89,"SINDANG":84,"CANTIGI":6,"LOHBENER":7,"ARAHAN":4,"PASEKAN":1168}, total:1365}
   ],
   "DEMOKRAT":[
-    {nama:"H. NICO ANTONIO, S.T.", no:1, suara:{"KRANGKENG":263,"KARANGAMPEL":5083,"JUNTINYUAT":628,"KEDOKAN BUNDER":349}, total:6323},
-    {nama:"AYU WANDIRA", no:2, suara:{"KRANGKENG":38,"KARANGAMPEL":80,"JUNTINYUAT":175,"KEDOKAN BUNDER":15}, total:308},
-    {nama:"ACUNG SUNARTA, S.Pd.", no:3, suara:{"KRANGKENG":19,"KARANGAMPEL":42,"JUNTINYUAT":24,"KEDOKAN BUNDER":3}, total:88},
-    {nama:"ANDRI", no:4, suara:{"KRANGKENG":63,"KARANGAMPEL":25,"JUNTINYUAT":21,"KEDOKAN BUNDER":16}, total:125},
-    {nama:"TARYONO", no:5, suara:{"KRANGKENG":21,"KARANGAMPEL":12,"JUNTINYUAT":148,"KEDOKAN BUNDER":4}, total:185},
-    {nama:"HENNY OCTIANAH", no:6, suara:{"KRANGKENG":17,"KARANGAMPEL":35,"JUNTINYUAT":9,"KEDOKAN BUNDER":8}, total:69},
-    {nama:"HISYAMUDDIN", no:7, suara:{"KRANGKENG":139,"KARANGAMPEL":6,"JUNTINYUAT":5,"KEDOKAN BUNDER":2}, total:152},
-    {nama:"KUSWANTO PUJIONTO, S.H.", no:8, suara:{"KRANGKENG":2042,"KARANGAMPEL":331,"JUNTINYUAT":191,"KEDOKAN BUNDER":46}, total:2610}
-  ],
-  "BURUH":[
-    {nama:"MAHMUD ZULFIKAR RACHMAN, S.S.", no:1, suara:{"KRANGKENG":16,"KARANGAMPEL":23,"JUNTINYUAT":78,"KEDOKAN BUNDER":44}, total:161},
-    {nama:"ADE RIPAI", no:2, suara:{"KRANGKENG":30,"KARANGAMPEL":64,"JUNTINYUAT":22,"KEDOKAN BUNDER":10}, total:126},
-    {nama:"SYAKHSHIYATUS SYIPAA UR RACHMAN", no:3, suara:{"KRANGKENG":5,"KARANGAMPEL":8,"JUNTINYUAT":9,"KEDOKAN BUNDER":7}, total:29}
-  ],
-  "GELORA":[
-    {nama:"SUYANTO, S.Pd.", no:1, suara:{"KRANGKENG":490,"KARANGAMPEL":26,"JUNTINYUAT":79,"KEDOKAN BUNDER":87}, total:682},
-    {nama:"Drs. SLAMET", no:2, suara:{"KRANGKENG":4,"KARANGAMPEL":41,"JUNTINYUAT":12,"KEDOKAN BUNDER":7}, total:64},
-    {nama:"LINA PUJIATI", no:3, suara:{"KRANGKENG":12,"KARANGAMPEL":2,"JUNTINYUAT":2,"KEDOKAN BUNDER":7}, total:23},
-    {nama:"JOJO DIHARJO", no:4, suara:{"KRANGKENG":6,"KARANGAMPEL":4,"JUNTINYUAT":7,"KEDOKAN BUNDER":1}, total:18},
-    {nama:"MURDAKA", no:5, suara:{"KRANGKENG":5,"KARANGAMPEL":4,"JUNTINYUAT":1,"KEDOKAN BUNDER":9}, total:19},
-    {nama:"LENI MARLINA", no:6, suara:{"KRANGKENG":4,"KARANGAMPEL":2,"JUNTINYUAT":5,"KEDOKAN BUNDER":3}, total:14},
-    {nama:"USTADI", no:7, suara:{"KRANGKENG":17,"KARANGAMPEL":22,"JUNTINYUAT":3,"KEDOKAN BUNDER":9}, total:51},
-    {nama:"KUSNAL ARIFIN", no:8, suara:{"KRANGKENG":58,"KARANGAMPEL":3,"JUNTINYUAT":2,"KEDOKAN BUNDER":10}, total:73}
+    {nama:"RUDI ANWAR, S.H.", no:1, suara:{"BALONGAN":37,"INDRAMAYU":145,"SINDANG":133,"CANTIGI":438,"LOHBENER":161,"ARAHAN":144,"PASEKAN":72}, total:1130},
+    {nama:"SHANTI WIJAYANTI, S.Si.", no:2, suara:{"BALONGAN":41,"INDRAMAYU":432,"SINDANG":131,"CANTIGI":21,"LOHBENER":77,"ARAHAN":37,"PASEKAN":51}, total:790},
+    {nama:"WAHYONO", no:3, suara:{"BALONGAN":14,"INDRAMAYU":138,"SINDANG":72,"CANTIGI":17,"LOHBENER":311,"ARAHAN":37,"PASEKAN":49}, total:638},
+    {nama:"Ir. HARRIS SOLIHIN", no:4, suara:{"BALONGAN":20,"INDRAMAYU":106,"SINDANG":133,"CANTIGI":4,"LOHBENER":36,"ARAHAN":9,"PASEKAN":68}, total:376},
+    {nama:"ABDUL GOFUR", no:5, suara:{"BALONGAN":116,"INDRAMAYU":714,"SINDANG":547,"CANTIGI":77,"LOHBENER":325,"ARAHAN":203,"PASEKAN":47}, total:2029},
+    {nama:"INDRI OKTAVIANI, S.Kep., Ners.", no:6, suara:{"BALONGAN":27,"INDRAMAYU":248,"SINDANG":66,"CANTIGI":5,"LOHBENER":30,"ARAHAN":5,"PASEKAN":15}, total:396},
+    {nama:"R. HERMAWAN", no:7, suara:{"BALONGAN":17,"INDRAMAYU":363,"SINDANG":144,"CANTIGI":4,"LOHBENER":246,"ARAHAN":35,"PASEKAN":10}, total:819},
+    {nama:"JAZULI, S.Pd.", no:8, suara:{"BALONGAN":0,"INDRAMAYU":13,"SINDANG":9,"CANTIGI":1,"LOHBENER":8,"ARAHAN":3,"PASEKAN":3}, total:37},
+    {nama:"EVA SURYANI", no:9, suara:{"BALONGAN":3,"INDRAMAYU":72,"SINDANG":79,"CANTIGI":1,"LOHBENER":5,"ARAHAN":3,"PASEKAN":2}, total:165},
+    {nama:"SEPTIAWAN HERMAN LANUDA, A.Md.", no:10, suara:{"BALONGAN":7,"INDRAMAYU":142,"SINDANG":14,"CANTIGI":4,"LOHBENER":6,"ARAHAN":11,"PASEKAN":1}, total:185}
   ],
   "PKS":[
-    {nama:"SUBKI, S.Pd.I.", no:1, suara:{"KRANGKENG":413,"KARANGAMPEL":183,"JUNTINYUAT":119,"KEDOKAN BUNDER":248}, total:963},
-    {nama:"SODIKIN", no:2, suara:{"KRANGKENG":28,"KARANGAMPEL":104,"JUNTINYUAT":32,"KEDOKAN BUNDER":25}, total:189},
-    {nama:"MASRUROH", no:3, suara:{"KRANGKENG":252,"KARANGAMPEL":71,"JUNTINYUAT":27,"KEDOKAN BUNDER":28}, total:378},
-    {nama:"CARMADI", no:4, suara:{"KRANGKENG":105,"KARANGAMPEL":8,"JUNTINYUAT":11,"KEDOKAN BUNDER":11}, total:135},
-    {nama:"LAIHAH, S.Ag.", no:5, suara:{"KRANGKENG":13,"KARANGAMPEL":18,"JUNTINYUAT":270,"KEDOKAN BUNDER":10}, total:311},
-    {nama:"IIS NURSISWOYO", no:6, suara:{"KRANGKENG":7,"KARANGAMPEL":13,"JUNTINYUAT":27,"KEDOKAN BUNDER":71}, total:118},
-    {nama:"SOFIYANAH BINTI ONIH", no:7, suara:{"KRANGKENG":14,"KARANGAMPEL":20,"JUNTINYUAT":173,"KEDOKAN BUNDER":8}, total:215},
-    {nama:"DIDI SUMARDI", no:8, suara:{"KRANGKENG":20,"KARANGAMPEL":207,"JUNTINYUAT":51,"KEDOKAN BUNDER":21}, total:299}
+    {nama:"H. ROSWA, M.Pd.I.", no:1, suara:{"BALONGAN":284,"INDRAMAYU":1569,"SINDANG":1715,"CANTIGI":34,"LOHBENER":1184,"ARAHAN":178,"PASEKAN":44}, total:5008},
+    {nama:"TUTI WARSHITI, M.Pd.", no:2, suara:{"BALONGAN":29,"INDRAMAYU":313,"SINDANG":243,"CANTIGI":29,"LOHBENER":50,"ARAHAN":43,"PASEKAN":24}, total:731},
+    {nama:"H. IBROHIM, M.Si.", no:3, suara:{"BALONGAN":557,"INDRAMAYU":445,"SINDANG":175,"CANTIGI":7,"LOHBENER":46,"ARAHAN":17,"PASEKAN":85}, total:1332},
+    {nama:"ABDULLAH AZZAM, S.Kom.", no:4, suara:{"BALONGAN":20,"INDRAMAYU":169,"SINDANG":82,"CANTIGI":3,"LOHBENER":31,"ARAHAN":10,"PASEKAN":9}, total:324},
+    {nama:"SUAHA BAKHTIAR, M.M.", no:5, suara:{"BALONGAN":30,"INDRAMAYU":330,"SINDANG":61,"CANTIGI":9,"LOHBENER":30,"ARAHAN":4,"PASEKAN":4}, total:468},
+    {nama:"ERLY PURWANINGSIH", no:6, suara:{"BALONGAN":12,"INDRAMAYU":367,"SINDANG":153,"CANTIGI":8,"LOHBENER":16,"ARAHAN":2,"PASEKAN":25}, total:583},
+    {nama:"ROYANA", no:7, suara:{"BALONGAN":3,"INDRAMAYU":20,"SINDANG":12,"CANTIGI":150,"LOHBENER":15,"ARAHAN":48,"PASEKAN":8}, total:256},
+    {nama:"NANI SUWARNI", no:8, suara:{"BALONGAN":12,"INDRAMAYU":660,"SINDANG":335,"CANTIGI":4,"LOHBENER":108,"ARAHAN":86,"PASEKAN":473}, total:1678},
+    {nama:"TARJANI, S.Pd.", no:9, suara:{"BALONGAN":4,"INDRAMAYU":136,"SINDANG":47,"CANTIGI":10,"LOHBENER":28,"ARAHAN":89,"PASEKAN":9}, total:323},
+    {nama:"T. SURIPNI, S.Pd.", no:10, suara:{"BALONGAN":3,"INDRAMAYU":43,"SINDANG":13,"CANTIGI":5,"LOHBENER":12,"ARAHAN":39,"PASEKAN":4}, total:119}
   ],
-  "PKN":[], // Tidak ada caleg
   "HANURA":[
-    {nama:"TARILAH", no:1, suara:{"KRANGKENG":101,"KARANGAMPEL":50,"JUNTINYUAT":279,"KEDOKAN BUNDER":212}, total:642},
-    {nama:"AKHMAD YANI", no:2, suara:{"KRANGKENG":669,"KARANGAMPEL":262,"JUNTINYUAT":1991,"KEDOKAN BUNDER":530}, total:3452},
-    {nama:"ERNI KOMALASARI", no:3, suara:{"KRANGKENG":29,"KARANGAMPEL":16,"JUNTINYUAT":40,"KEDOKAN BUNDER":12}, total:97},
-    {nama:"SARIFUDIN", no:4, suara:{"KRANGKENG":41,"KARANGAMPEL":5,"JUNTINYUAT":14,"KEDOKAN BUNDER":16}, total:76},
-    {nama:"ATI MUSTIATI", no:5, suara:{"KRANGKENG":4,"KARANGAMPEL":1,"JUNTINYUAT":10,"KEDOKAN BUNDER":5}, total:20}
+    {nama:"AHMAD FATHONI", no:1, suara:{"BALONGAN":23,"INDRAMAYU":1313,"SINDANG":1203,"CANTIGI":67,"LOHBENER":1510,"ARAHAN":299,"PASEKAN":19}, total:4434},
+    {nama:"SURJAYA", no:2, suara:{"BALONGAN":2,"INDRAMAYU":59,"SINDANG":15,"CANTIGI":1,"LOHBENER":14,"ARAHAN":8,"PASEKAN":5}, total:104},
+    {nama:"NUR ASIYAH BINTI SAPINGI", no:3, suara:{"BALONGAN":2,"INDRAMAYU":13,"SINDANG":6,"CANTIGI":6,"LOHBENER":18,"ARAHAN":51,"PASEKAN":3}, total:99},
+    {nama:"TAUPAN PRIBADI", no:4, suara:{"BALONGAN":2,"INDRAMAYU":15,"SINDANG":14,"CANTIGI":3,"LOHBENER":46,"ARAHAN":2,"PASEKAN":2}, total:84},
+    {nama:"WISNU ADI MAULANA", no:5, suara:{"BALONGAN":8,"INDRAMAYU":148,"SINDANG":47,"CANTIGI":18,"LOHBENER":7,"ARAHAN":3,"PASEKAN":6}, total:237},
+    {nama:"WATINRIH", no:6, suara:{"BALONGAN":0,"INDRAMAYU":5,"SINDANG":5,"CANTIGI":2,"LOHBENER":4,"ARAHAN":4,"PASEKAN":3}, total:23},
+    {nama:"EKY NANDA NUZULUL, S.IP.", no:7, suara:{"BALONGAN":5,"INDRAMAYU":40,"SINDANG":5,"CANTIGI":1,"LOHBENER":5,"ARAHAN":2,"PASEKAN":0}, total:58},
+    {nama:"SISWANTO", no:8, suara:{"BALONGAN":0,"INDRAMAYU":6,"SINDANG":9,"CANTIGI":1,"LOHBENER":6,"ARAHAN":1,"PASEKAN":39}, total:62},
+    {nama:"WARKA, S.Kom.I.", no:9, suara:{"BALONGAN":1,"INDRAMAYU":3,"SINDANG":17,"CANTIGI":9,"LOHBENER":326,"ARAHAN":5,"PASEKAN":2}, total:363},
+    {nama:"AHMAD FARHANI, S.Sos.", no:10, suara:{"BALONGAN":2,"INDRAMAYU":161,"SINDANG":53,"CANTIGI":11,"LOHBENER":44,"ARAHAN":43,"PASEKAN":18}, total:332}
+  ],
+  "PSI":[
+    {nama:"JUNI HARTO", no:1, suara:{"BALONGAN":22,"INDRAMAYU":398,"SINDANG":100,"CANTIGI":19,"LOHBENER":87,"ARAHAN":17,"PASEKAN":139}, total:782},
+    {nama:"IIS RIYUNI ANI", no:2, suara:{"BALONGAN":6,"INDRAMAYU":44,"SINDANG":13,"CANTIGI":8,"LOHBENER":32,"ARAHAN":8,"PASEKAN":3}, total:114},
+    {nama:"ENCI SUCITA", no:3, suara:{"BALONGAN":16,"INDRAMAYU":96,"SINDANG":21,"CANTIGI":13,"LOHBENER":46,"ARAHAN":23,"PASEKAN":11}, total:226},
+    {nama:"TIKAI ANGGRAENI", no:4, suara:{"BALONGAN":8,"INDRAMAYU":26,"SINDANG":7,"CANTIGI":6,"LOHBENER":15,"ARAHAN":2,"PASEKAN":5}, total:69},
+    {nama:"MUHIDIN, A.Md.Kom.", no:5, suara:{"BALONGAN":5,"INDRAMAYU":87,"SINDANG":15,"CANTIGI":6,"LOHBENER":25,"ARAHAN":4,"PASEKAN":51}, total:193},
+    {nama:"RENNY WIDIASTUTI, S.IP.", no:6, suara:{"BALONGAN":7,"INDRAMAYU":46,"SINDANG":10,"CANTIGI":2,"LOHBENER":10,"ARAHAN":6,"PASEKAN":2}, total:83},
+    {nama:"EDI SUDRAJAT", no:7, suara:{"BALONGAN":0,"INDRAMAYU":26,"SINDANG":8,"CANTIGI":9,"LOHBENER":23,"ARAHAN":4,"PASEKAN":3}, total:73},
+    {nama:"SITI SOLIHA", no:8, suara:{"BALONGAN":5,"INDRAMAYU":34,"SINDANG":7,"CANTIGI":1,"LOHBENER":16,"ARAHAN":3,"PASEKAN":3}, total:69},
+    {nama:"WAWAN KURNIAWAN", no:9, suara:{"BALONGAN":20,"INDRAMAYU":130,"SINDANG":18,"CANTIGI":5,"LOHBENER":36,"ARAHAN":5,"PASEKAN":4}, total:218}
+  ],
+  "PERINDO":[
+    {nama:"M. MAKHLUDDIN, A.K., S.Ag.", no:1, suara:{"BALONGAN":23,"INDRAMAYU":56,"SINDANG":20,"CANTIGI":2,"LOHBENER":13,"ARAHAN":6,"PASEKAN":2}, total:122},
+    {nama:"BRILIAN MERBAWANI", no:2, suara:{"BALONGAN":23,"INDRAMAYU":705,"SINDANG":149,"CANTIGI":7,"LOHBENER":78,"ARAHAN":17,"PASEKAN":33}, total:1012},
+    {nama:"IRDA MARIANA, S.H.", no:3, suara:{"BALONGAN":3,"INDRAMAYU":15,"SINDANG":9,"CANTIGI":1,"LOHBENER":9,"ARAHAN":1,"PASEKAN":4}, total:42},
+    {nama:"MASEDI", no:4, suara:{"BALONGAN":0,"INDRAMAYU":22,"SINDANG":13,"CANTIGI":3,"LOHBENER":258,"ARAHAN":1,"PASEKAN":2}, total:299},
+    {nama:"CADIRAH", no:5, suara:{"BALONGAN":4,"INDRAMAYU":24,"SINDANG":29,"CANTIGI":4,"LOHBENER":286,"ARAHAN":22,"PASEKAN":1}, total:370},
+    {nama:"NAGITA RASHIDAH", no:6, suara:{"BALONGAN":3,"INDRAMAYU":30,"SINDANG":10,"CANTIGI":0,"LOHBENER":8,"ARAHAN":1,"PASEKAN":1}, total:53},
+    {nama:"FERDI RACHMADI", no:7, suara:{"BALONGAN":1,"INDRAMAYU":9,"SINDANG":0,"CANTIGI":2,"LOHBENER":3,"ARAHAN":3,"PASEKAN":0}, total:18},
+    {nama:"ADI SURONG", no:8, suara:{"BALONGAN":8,"INDRAMAYU":11,"SINDANG":15,"CANTIGI":1,"LOHBENER":39,"ARAHAN":3,"PASEKAN":1}, total:78},
+    {nama:"SELLY AGUSTINE, S.T.Keu.", no:9, suara:{"BALONGAN":2,"INDRAMAYU":96,"SINDANG":15,"CANTIGI":2,"LOHBENER":6,"ARAHAN":7,"PASEKAN":4}, total:132},
+    {nama:"BUDI RUZATI, S.Pd.", no:10, suara:{"BALONGAN":1,"INDRAMAYU":0,"SINDANG":2,"CANTIGI":1,"LOHBENER":1,"ARAHAN":3,"PASEKAN":3}, total:11}
+  ],
+  "PPP":[
+    {nama:"SAMLANT", no:1, suara:{"BALONGAN":17,"INDRAMAYU":75,"SINDANG":22,"CANTIGI":9,"LOHBENER":43,"ARAHAN":15,"PASEKAN":10}, total:191},
+    {nama:"SUNARDI, M.Pd.I.", no:2, suara:{"BALONGAN":8,"INDRAMAYU":72,"SINDANG":8,"CANTIGI":5,"LOHBENER":12,"ARAHAN":7,"PASEKAN":6}, total:118},
+    {nama:"EKA PUTRI YULIYANI", no:3, suara:{"BALONGAN":8,"INDRAMAYU":43,"SINDANG":15,"CANTIGI":10,"LOHBENER":14,"ARAHAN":15,"PASEKAN":12}, total:117},
+    {nama:"MUTADI", no:4, suara:{"BALONGAN":8,"INDRAMAYU":27,"SINDANG":11,"CANTIGI":3,"LOHBENER":6,"ARAHAN":4,"PASEKAN":2}, total:61},
+    {nama:"ROSADI", no:5, suara:{"BALONGAN":5,"INDRAMAYU":7,"SINDANG":2,"CANTIGI":4,"LOHBENER":12,"ARAHAN":8,"PASEKAN":3}, total:41},
+    {nama:"DZURROTUL JANNAH", no:6, suara:{"BALONGAN":5,"INDRAMAYU":25,"SINDANG":11,"CANTIGI":4,"LOHBENER":9,"ARAHAN":4,"PASEKAN":7}, total:65}
   ]
 };
 
-const PARTai_URUT = ["PKB","GERINDRA","PDIP","GOLKAR","DEMOKRAT","BURUH","GELORA","PKS","PKN","HANURA"];
+const PARTai_URUT = ["PKB","GERINDRA","PDIP","GOLKAR","NASDEM","DEMOKRAT","PKS","HANURA","PSI","PERINDO","PPP"];
 const PARTai_NAMA = {
   "PKB":"PKB","GERINDRA":"Gerindra","PDIP":"PDI Perjuangan","GOLKAR":"Golkar",
-  "DEMOKRAT":"Demokrat","BURUH":"Buruh","GELORA":"Gelora","PKS":"PKS",
-  "PKN":"PKN","HANURA":"Hanura"
+  "NASDEM":"NasDem","DEMOKRAT":"Demokrat","PKS":"PKS","HANURA":"Hanura",
+  "PSI":"PSI","PERINDO":"Perindo","PPP":"PPP"
 };
-const ALOKASI_KURSI = 8; // estimasi
+
+// Alokasi kursi Dapil 1: estimasi 8 kursi
+const ALOKASI_KURSI = 8;
 
 // ============================================================
 // KALKULASI
@@ -448,7 +492,6 @@ PARTai_URUT.forEach(p=>{
 const DPT_DAPIL = sum(KEC.map(k=>DATA_PEMILIH[k].dpt));
 const GUNA_DAPIL = sum(KEC.map(k=>DATA_PEMILIH[k].guna));
 
-// Pemenang per kecamatan
 function getWinner(k){
   let best=null, bestV=-1;
   PARTai_URUT.forEach(p=>{
@@ -457,7 +500,6 @@ function getWinner(k){
   return {partai:best, suara:bestV, total:TOTAL_SAH[k], persen:(bestV/TOTAL_SAH[k]*100)};
 }
 
-// Sainte-Laguë untuk alokasi kursi
 function sainteLague(votes, seats){
   const parties = Object.keys(votes).filter(p=>votes[p]>0);
   const quotients = [];
@@ -476,16 +518,14 @@ function sainteLague(votes, seats){
 
 const KURSI_PART = sainteLague(AGREGAT_PARTAI, ALOKASI_KURSI);
 
-// Estimasi caleg terpilih: caleg dengan suara terbanyak di partainya, sejumlah kursi partai
 const TERPILIH = {};
 Object.keys(KURSI_PART).forEach(p=>{
-  if(KURSI_PART[p]>0 && CALEG[p]){
+  if(KURSI_PART[p]>0 && CALEG[p] && CALEG[p].length>0){
     const sorted = [...CALEG[p]].sort((a,b)=>b.total-a.total);
     TERPILIH[p] = sorted.slice(0, KURSI_PART[p]);
   }
 });
 
-// Ranking caleg global untuk KPI
 const ALL_CALEG = [];
 PARTai_URUT.forEach(p=>{
   if(CALEG[p]) CALEG[p].forEach(c=>ALL_CALEG.push({...c, partai:p}));
@@ -496,7 +536,6 @@ const TOP_CALEG = ALL_CALEG[0];
 // ============================================================
 // RENDER
 // ============================================================
-// KPI
 document.getElementById('mast-total').textContent = TOTAL_SAH_DAPIL.toLocaleString('id-ID');
 document.getElementById('kpi-winner').textContent = PARTai_NAMA["PKB"];
 document.getElementById('kpi-winner-sub').textContent = AGREGAT_PARTAI["PKB"].toLocaleString('id-ID') + ' suara · ' + (AGREGAT_PARTAI["PKB"]/TOTAL_SAH_DAPIL*100).toFixed(1) + '%';
@@ -504,13 +543,14 @@ document.getElementById('kpi-topcaleg').textContent = TOP_CALEG.nama.split(',')[
 document.getElementById('kpi-topcaleg-sub').textContent = PARTai_NAMA[TOP_CALEG.partai] + ' · ' + TOP_CALEG.total.toLocaleString('id-ID') + ' suara';
 document.getElementById('kpi-part').textContent = (GUNA_DAPIL/DPT_DAPIL*100).toFixed(1) + '%';
 document.getElementById('kpi-part-sub').textContent = GUNA_DAPIL.toLocaleString('id-ID') + ' dari ' + DPT_DAPIL.toLocaleString('id-ID') + ' DPT';
+document.getElementById('kpi-kursi').textContent = ALOKASI_KURSI;
 document.getElementById('nav-caleg-count').textContent = ALL_CALEG.length + ' Caleg';
+document.getElementById('nav-kursi-count').textContent = ALOKASI_KURSI + ' Kursi';
+document.getElementById('footer-meta').textContent = PARTai_URUT.length + ' PARTAI · ' + ALL_CALEG.length + ' CALEG · ' + ALOKASI_KURSI + ' KURSI ESTIMASI';
 
-// Legenda
 const legendEl = document.getElementById('legend');
 legendEl.innerHTML = PARTai_URUT.map(p=>`<div class="leg-item"><span class="leg-sw c-${p}" style="background:var(--c)"></span>${PARTai_NAMA[p]}</div>`).join('');
 
-// Kartogram
 let currentMode = 'winner';
 let selectedKec = null;
 
@@ -539,7 +579,7 @@ function renderKartogram(){
       color = getCSSParty(currentMode);
       label = PARTai_NAMA[currentMode];
       val = suara;
-      pct = suara/sah*100;
+      pct = sah>0 ? suara/sah*100 : 0;
     }
     const sel = selectedKec===k ? 'selected' : '';
     return `<div class="kec-card ${sel}" data-kec="${k}" style="grid-row: span ${flex}">
@@ -562,26 +602,25 @@ function renderKartogram(){
 function getCSSParty(p){
   const map = {
     "PKB":"#0f8a4f","GERINDRA":"#d62027","PDIP":"#a31d29","GOLKAR":"#f7c61b",
-    "DEMOKRAT":"#0a4a83","BURUH":"#7a3a0a","GELORA":"#0d8a8a","PKS":"#16683e",
-    "PKN":"#5e3997","HANURA":"#b86a00"
+    "NASDEM":"#1a9bb5","DEMOKRAT":"#0a4a83","PKS":"#16683e","HANURA":"#b86a00",
+    "PSI":"#c81e2f","PERINDO":"#1a7ab8","PPP":"#0b6c3a"
   };
   return map[p]||'#999';
 }
 
-// Detail panel
 function renderDetail(kec){
   if(!kec){
-    document.getElementById('d-name').textContent = 'Dapil 2 Indramayu';
-    document.getElementById('d-tag').textContent = '4 Kecamatan';
+    document.getElementById('d-name').textContent = 'Dapil 1 Indramayu';
+    document.getElementById('d-tag').textContent = '7 Kecamatan';
     document.getElementById('d-sub').textContent = 'Pilih kecamatan pada kartogram untuk melihat rincian.';
     document.getElementById('d-pemilih').innerHTML = '';
-    document.getElementById('d-suara-meta').textContent = '10 Partai Tersedia';
+    document.getElementById('d-suara-meta').textContent = '11 Partai';
     renderPartaiTable(null);
     return;
   }
   const p = DATA_PEMILIH[kec];
   document.getElementById('d-name').textContent = kec;
-  document.getElementById('d-tag').textContent = 'Dapil 2';
+  document.getElementById('d-tag').textContent = 'Dapil 1';
   document.getElementById('d-sub').textContent = `Total suara sah: ${TOTAL_SAH[kec].toLocaleString('id-ID')} · DPT: ${p.dpt.toLocaleString('id-ID')}`;
   document.getElementById('d-pemilih').innerHTML = `
     <div class="pmlh-cell"><div class="pmlh-l">DPT</div><div class="pmlh-v">${p.dpt.toLocaleString('id-ID')}</div></div>
@@ -596,10 +635,10 @@ function renderPartaiTable(kec){
   const rows = PARTai_URUT.map(p=>{
     const suara = kec ? SUARA_PARTAI[p][kec] : AGREGAT_PARTAI[p];
     const total = kec ? TOTAL_SAH[kec] : TOTAL_SAH_DAPIL;
-    const pct = suara/total*100;
+    const pct = total>0 ? suara/total*100 : 0;
     const maxSuara = kec ? Math.max(...PARTai_URUT.map(x=>SUARA_PARTAI[x][kec])) : Math.max(...PARTai_URUT.map(x=>AGREGAT_PARTAI[x]));
-    const barW = suara/maxSuara*100;
-    const kursi = kec ? null : KURSI_PART[p];
+    const barW = maxSuara>0 ? suara/maxSuara*100 : 0;
+    const kursi = kec ? null : (KURSI_PART[p]||0);
     const kursiCell = kec ? '<span class="p-kursi zero">–</span>' :
       (kursi>0 ? `<span class="p-kursi">${kursi}</span>` : '<span class="p-kursi zero">0</span>');
     return `<tr>
@@ -614,7 +653,6 @@ function renderPartaiTable(kec){
   tbody.innerHTML = rows;
 }
 
-// Tabel pemenang kecamatan
 document.getElementById('kec-tbody').innerHTML = KEC.map(k=>{
   const w = getWinner(k);
   const p = DATA_PEMILIH[k];
@@ -629,7 +667,6 @@ document.getElementById('kec-tbody').innerHTML = KEC.map(k=>{
   </tr>`;
 }).join('');
 
-// Mode kontrol
 document.querySelectorAll('.map-ctrl').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('.map-ctrl').forEach(b=>b.classList.remove('active'));
@@ -639,25 +676,24 @@ document.querySelectorAll('.map-ctrl').forEach(btn=>{
   });
 });
 
-// Dapil view
 function renderDapilView(){
   const sorted = [...PARTai_URUT].sort((a,b)=>AGREGAT_PARTAI[b]-AGREGAT_PARTAI[a]);
-  const maxV = AGREGAT_PARTAI[sorted[0]];
+  const maxV = AGREGAT_PARTAI[sorted[0]] || 1;
   const totalKursi = ALOKASI_KURSI;
   const seatsRow = Object.keys(KURSI_PART).flatMap(p=>{
     return Array(KURSI_PART[p]).fill(`<div class="kursi-seat c-${p}" style="background:${getCSSParty(p)}" title="${PARTai_NAMA[p]}">${PARTai_NAMA[p].substring(0,3)}</div>`).join('');
   }).join('');
   document.getElementById('dapil-content').innerHTML = `
     <div class="story" style="margin-bottom:18px">
-      <h3>PKB memimpin, PDIP &amp; Golkar mengikuti.</h3>
-      <p>Dari <b>${TOTAL_SAH_DAPIL.toLocaleString('id-ID')}</b> suara sah, <b>PKB</b> meraih <b>${AGREGAT_PARTAI["PKB"].toLocaleString('id-ID')}</b> suara (${(AGREGAT_PARTAI["PKB"]/TOTAL_SAH_DAPIL*100).toFixed(1)}%), disusul PDIP ${AGREGAT_PARTAI["PDIP"].toLocaleString('id-ID')} dan Golkar ${AGREGAT_PARTAI["GOLKAR"].toLocaleString('id-ID')}. Estimasi Sainte-Laguë dengan ${totalKursi} kursi: <b>PKB ${KURSI_PART["PKB"]||0}</b>, PDIP ${KURSI_PART["PDIP"]||0}, Golkar ${KURSI_PART["GOLKAR"]||0}, Demokrat ${KURSI_PART["DEMOKRAT"]||0}.</p>
+      <h3>PKB memimpin, Golkar &amp; PDIP mengikuti.</h3>
+      <p>Dari <b>${TOTAL_SAH_DAPIL.toLocaleString('id-ID')}</b> suara sah, <b>PKB</b> meraih <b>${AGREGAT_PARTAI["PKB"].toLocaleString('id-ID')}</b> suara (${(AGREGAT_PARTAI["PKB"]/TOTAL_SAH_DAPIL*100).toFixed(1)}%), disusul Golkar ${AGREGAT_PARTAI["GOLKAR"].toLocaleString('id-ID')} dan PDIP ${AGREGAT_PARTAI["PDIP"].toLocaleString('id-ID')}. Estimasi Sainte-Laguë dengan ${totalKursi} kursi: <b>PKB ${KURSI_PART["PKB"]||0}</b>, Golkar ${KURSI_PART["GOLKAR"]||0}, PDIP ${KURSI_PART["PDIP"]||0}, Gerindra ${KURSI_PART["GERINDRA"]||0}.</p>
     </div>
-    <div class="sect-h"><div class="sect-t">Perolehan Suara Dapil 2</div><div class="sect-meta">10 partai</div></div>
+    <div class="sect-h"><div class="sect-t">Perolehan Suara Dapil 1</div><div class="sect-meta">11 partai</div></div>
     <table class="ptable" style="margin-bottom:24px">
       <thead><tr><th style="width:22px"></th><th>Partai</th><th class="r" style="width:40%">Suara</th><th class="r" style="width:60px">%</th><th class="r" style="width:50px">Kursi*</th></tr></thead>
       <tbody>${sorted.map((p,i)=>{
         const v = AGREGAT_PARTAI[p];
-        const w = v/maxV*100;
+        const w = maxV>0 ? v/maxV*100 : 0;
         const k = KURSI_PART[p]||0;
         return `<tr class="${k>0?'winner':''}">
           <td class="p-rank">${i+1}</td>
@@ -669,15 +705,15 @@ function renderDapilView(){
         </tr>`;
       }).join('')}</tbody>
     </table>
-    <div class="sect-h"><div class="sect-t">Estimasi Kursi Dapil 2</div><div class="sect-meta">${totalKursi} kursi · Sainte-Laguë</div></div>
+    <div class="sect-h"><div class="sect-t">Estimasi Kursi Dapil 1</div><div class="sect-meta">${totalKursi} kursi · Sainte-Laguë</div></div>
     <div class="kursi-row">${seatsRow}</div>
   `;
 }
 
-// Caleg view
 function renderCalegView(){
   const partaiSel = document.getElementById('filter-partai');
   partaiSel.innerHTML = '<option value="">Semua Partai</option>' + PARTai_URUT.map(p=>`<option value="${p}">${PARTai_NAMA[p]}</option>`).join('');
+  document.getElementById('caleg-story-h').textContent = `${ALL_CALEG.length} calon anggota dari 11 partai.`;
   applyCalegFilter();
 }
 
@@ -704,7 +740,7 @@ function applyCalegFilter(){
   items.sort((a,b)=>b.total-a.total);
 
   document.getElementById('caleg-count').textContent = `${items.length} caleg ditampilkan`;
-  document.getElementById('caleg-grid').innerHTML = items.map(c=>{
+  document.getElementById('caleg-grid').innerHTML = items.length>0 ? items.map(c=>{
     const maxKec = Math.max(...Object.values(c.suara));
     const bars = KEC.map(k=>{
       const v = c.suara[k]||0;
@@ -721,7 +757,7 @@ function applyCalegFilter(){
       <div class="cc-total-l">Total Suara</div>
       <div class="cc-bars">${bars}</div>
     </div>`;
-  }).join('');
+  }).join('') : '<p style="font-family:IBM Plex Mono,monospace;font-size:12px;color:var(--ink-soft)">Tidak ada caleg yang cocok dengan filter.</p>';
 }
 
 ['filter-partai','filter-nama','filter-terpilih'].forEach(id=>{
@@ -729,14 +765,13 @@ function applyCalegFilter(){
   document.getElementById(id).addEventListener('change', applyCalegFilter);
 });
 
-// Terpilih view
 function renderTerpilihView(){
   const rows = [];
   Object.keys(TERPILIH).forEach(p=>{
     TERPILIH[p].forEach(c=>rows.push({...c, partai:p}));
   });
   rows.sort((a,b)=>b.total-a.total);
-  document.getElementById('terpilih-tbody').innerHTML = rows.map((c,i)=>`
+  document.getElementById('terpilih-tbody').innerHTML = rows.length>0 ? rows.map((c,i)=>`
     <tr>
       <td class="t-rank">${i+1}</td>
       <td class="t-nama">${c.nama}</td>
@@ -744,10 +779,9 @@ function renderTerpilihView(){
       <td>${c.no}</td>
       <td class="p-vote">${c.total.toLocaleString('id-ID')}</td>
     </tr>
-  `).join('');
+  `).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--ink-soft);font-family:IBM Plex Mono,monospace;font-size:12px">Belum ada data caleg terpilih.</td></tr>';
 }
 
-// Nav
 document.querySelectorAll('.nav-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
@@ -757,7 +791,6 @@ document.querySelectorAll('.nav-btn').forEach(btn=>{
   });
 });
 
-// Init
 renderKartogram();
 renderDetail(null);
 renderDapilView();
